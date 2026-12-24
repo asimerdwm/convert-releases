@@ -363,3 +363,5 @@ body.laser,body.laser *{cursor:none!important}
 section[id]{scroll-margin-top:84px}
 
 .fscreen{contain:paint}
+.contact-note{display:block;flex-basis:100%;margin-top:8px;font-size:14px;color:var(--mute)}
+.contact-note a{color:var(--link)}
