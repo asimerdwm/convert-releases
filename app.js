@@ -285,7 +285,7 @@
     const fwd = i > fcur || (fcur === n - 1 && i === 0);
     fts.forEach((f, k) => { f.classList.toggle('on', k === i); f.classList.toggle('left', k !== i && (k === fcur ? fwd : !fwd)); });
     fcur = i;
-    track.style.transform = `translate3d(${-Math.round(track.parentElement.clientWidth * i)}px,0,0)`;
+    track.style.transform = `translateX(${-Math.round(track.parentElement.clientWidth * i)}px)`;
     fbtn.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
     if (user) fheld = Date.now();
     fplay();
@@ -305,7 +305,7 @@
   // swipe and mouse drag on the phone
   let px = null, pdx = 0;
   fph.addEventListener('pointerdown', e => { px = e.clientX; pdx = 0; fph.classList.add('drag'); track.classList.add('drag'); fheld = Date.now(); fph.setPointerCapture(e.pointerId); });
-  fph.addEventListener('pointermove', e => { if (px === null) return; pdx = e.clientX - px; track.style.transform = `translate3d(${Math.round(-track.parentElement.clientWidth * fcur + pdx)}px,0,0)`; });
+  fph.addEventListener('pointermove', e => { if (px === null) return; pdx = e.clientX - px; track.style.transform = `translateX(${Math.round(-track.parentElement.clientWidth * fcur + pdx)}px)`; });
   const pend = () => { if (px === null) return; px = null; fph.classList.remove('drag'); track.classList.remove('drag');
     if (pdx < -40) fgo(fcur + 1, true); else if (pdx > 40) fgo(fcur - 1, true); else fgo(fcur, true); };
   fph.addEventListener('pointerup', pend); fph.addEventListener('pointercancel', pend);
@@ -313,7 +313,7 @@
   fObs.observe($('fstage'));
   const fbox = document.querySelector('.ftexts');
   const fsize = () => { fbox.style.height = Math.max(...fts.map(f => f.offsetHeight)) + 'px'; };
-  addEventListener('resize', () => { fsize(); track.classList.add('drag'); track.style.transform = `translate3d(${-Math.round(track.parentElement.clientWidth * fcur)}px,0,0)`; requestAnimationFrame(() => track.classList.remove('drag')); }); fsize();
+  addEventListener('resize', () => { fsize(); track.classList.add('drag'); track.style.transform = `translateX(${-Math.round(track.parentElement.clientWidth * fcur)}px)`; requestAnimationFrame(() => track.classList.remove('drag')); }); fsize();
   fgo(0);
 
   // gentle reveal on scroll
@@ -362,7 +362,7 @@
   const pet = $('pet'), bub = $('pet-bub');
   const VH = () => document.documentElement.clientHeight || innerHeight; // visible height, without a horizontal scrollbar
   const PW = 52, PH = 44, G = 1700, WALK = 75;
-  const LEDGES = '.card, .card .btn, .card .state, .mail, .cat, .stat, .facts li, .demo, .feat, .phone, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
+  const LEDGES = '.card, .card .btn, .card .state, .mail, .cat, .stat, .facts li, .demo, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
   const C = {x: 60, y: VH(), vx: 0, vy: 0, ground: null, dir: 1, mode: 'sit', last: performance.now(), wake: performance.now(), tx: null, drag: null, plats: [], pt: 0, sayT: 0, jumpT: 0};
   let mx = -1, my = -1, mt = 0;
   function say(t, ms) { bub.textContent = t; bub.classList.add('on'); clearTimeout(C.sayT); C.sayT = setTimeout(() => bub.classList.remove('on'), ms || 1600); }
@@ -495,7 +495,7 @@
     if (Math.abs(C.vx) > 20 && !C.ground) C.dir = C.vx > 0 ? 1 : -1;
     if (!isFinite(C.x) || !isFinite(C.y) || C.y > VH() + 5 || C.x < -PW || C.x > innerWidth) { C.x = Math.max(0, Math.min(innerWidth - PW, isFinite(C.x) ? C.x : 60)); C.y = VH(); C.vx = C.vy = 0; C.ground = {top: VH(), left: -1e4, right: 1e4, el: null}; setMode('sit'); }
     pet.classList.toggle('flip', C.dir < 0);
-    pet.style.transform = `translate3d(${C.x.toFixed(1)}px,${(C.y - PH + 2).toFixed(1)}px,0)`;
+    pet.style.transform = `translate(${Math.round(C.x)}px,${Math.round(C.y - PH + 2)}px)`;
     requestAnimationFrame(petTick);
   }
   C.ground = {top: VH(), left: -1e4, right: 1e4, el: null};

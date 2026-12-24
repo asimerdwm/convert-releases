@@ -226,13 +226,12 @@ details p{color:var(--mute);padding-bottom:12px}
 .fscreen{overflow:hidden;border-radius:33px}
 .ftrack{display:flex;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .ftrack.drag{transition:none}
-.ftrack img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;border-radius:0;pointer-events:none;user-select:none;backface-visibility:hidden}
-#fphone{isolation:isolate;transform:translateZ(0)}
-.ftrack{backface-visibility:hidden}
+.ftrack img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;border-radius:0;pointer-events:none;user-select:none}
+
 @media(max-width:860px){.fstage{grid-template-columns:minmax(0,1fr)}.fright{order:2}}
 
 /* the little cat that follows the pointer */
-#pet{position:fixed;left:0;top:0;width:52px;height:44px;z-index:40;pointer-events:auto;cursor:grab;will-change:transform;touch-action:none;contain:layout style}
+#pet{position:fixed;left:0;top:0;width:52px;height:44px;z-index:40;pointer-events:auto;cursor:grab;touch-action:none;contain:layout style}
 #pet .kitty{width:100%;height:100%;overflow:visible;transition:transform .2s}
 #pet.flip .kitty{transform:scaleX(-1)}
 #pet .body,#pet .face,#pet .ear{fill:var(--fur,#dfe3ea);transition:fill .5s}
@@ -362,3 +361,5 @@ body.laser,body.laser *{cursor:none!important}
 @keyframes bat{0%,100%{transform:translate(0,0)}20%{transform:translate(-1px,-4px)}32%{transform:translate(6px,7px)}50%{transform:translate(2px,6px)}}
 @media(prefers-reduced-motion:reduce){#pet.dizzy .kitty,#pet.dizzy .head,#pet.dizzy .stars,#pet.yarnplay .yarn{animation:none!important}}
 section[id]{scroll-margin-top:84px}
+
+.fscreen{contain:paint}
