@@ -501,6 +501,8 @@
     }
     if (Math.abs(C.vx) > 20 && !C.ground) C.dir = C.vx > 0 ? 1 : -1;
     if (!isFinite(C.x) || !isFinite(C.y) || C.y > VH() + 5 || C.x < -PW || C.x > innerWidth) { C.x = Math.max(0, Math.min(innerWidth - PW, isFinite(C.x) ? C.x : 60)); C.y = VH(); C.vx = C.vy = 0; C.ground = {top: VH(), left: -1e4, right: 1e4, el: null}; setMode('sit'); }
+    // over a phone picture, freeze the tail and blink so the picture underneath is not repainted every frame
+    if (now - (C.ovT || 0) > 300) { C.ovT = now; const cx2 = C.x + PW / 2, cy2 = C.y - PH / 2; C.over = [...document.querySelectorAll('.phone')].some(el => { const r = el.getBoundingClientRect(); return cx2 > r.left - 30 && cx2 < r.right + 30 && cy2 > r.top - 30 && cy2 < r.bottom + 30; }); pet.classList.toggle('still', C.over && !C.drag); }
     pet.classList.toggle('flip', C.dir < 0);
     pet.style.transform = `translate(${Math.round(C.x)}px,${Math.round(C.y - PH + 2)}px)`;
     requestAnimationFrame(petTick);
