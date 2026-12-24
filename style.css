@@ -373,3 +373,5 @@ body.laser{touch-action:none}
 /* phones: no endless SVG loops while the cat just sits (Safari repaints them every frame) */
 #pet.sm .eye{animation:none}
 #pet.sm:not(.walk):not(.love):not(.yarnplay):not(.crouch) .tail{animation:none}
+#pet.mob{top:auto;bottom:calc(4px + env(safe-area-inset-bottom,0px));transition-property:transform;transition-timing-function:linear;cursor:pointer}
+#pet.mob .bub{white-space:nowrap}

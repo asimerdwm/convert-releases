@@ -357,7 +357,7 @@
   });
   addEventListener('keydown', e => { if (laserOn && e.key === 'Escape') laserMode(false); });
   // touch screens: while the laser is on, a held finger moves the dot instead of scrolling the page
-  const tmove = e => { if (!laserOn || !e.touches.length || e.target.closest('#pet, button, a')) return; e.preventDefault(); const t = e.touches[0]; mx = t.clientX; my = t.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; };
+  const tmove = e => { if (!laserOn || !e.touches.length || e.target.closest('#pet, button, a')) return; e.preventDefault(); const t = e.touches[0]; mx = t.clientX; my = t.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; if (MOBILE) mobChase(); };
   addEventListener('touchstart', tmove, {passive: false}); addEventListener('touchmove', tmove, {passive: false});
   // footer contact: mailto does nothing without a mail app, so also copy the address and offer Gmail
   $('contact-link').addEventListener('click', () => {
@@ -413,7 +413,7 @@
     if (laserOn) { mx = e.clientX; my = e.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; return; }
     if (e.pointerType === 'mouse' || e.target.closest('a,button,#pet')) return;
   }, {passive: true});
-  pet.addEventListener('pointerdown', e => { e.preventDefault(); C.drag = {lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, t: performance.now(), shake: 0, sx: 0, sy: 0}; pet.classList.remove('dizzy'); C.ground = null; setMode('air'); say(lang === 'tr' ? 'miyav!' : 'meow!', 1000); pet.setPointerCapture(e.pointerId); });
+  pet.addEventListener('pointerdown', e => { if (MOBILE) return; e.preventDefault(); C.drag = {lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, t: performance.now(), shake: 0, sx: 0, sy: 0}; pet.classList.remove('dizzy'); C.ground = null; setMode('air'); say(lang === 'tr' ? 'miyav!' : 'meow!', 1000); pet.setPointerCapture(e.pointerId); });
   const drop = () => { if (!C.drag) return; const d = C.drag; C.drag = null; C.wake = performance.now(); if (d.shake >= 6) { stopAct(); pet.classList.add('dizzy'); say(lang === 'tr' ? 'başım döndü @_@' : 'so dizzy @_@', 2400); clearTimeout(C.dzT); C.dzT = setTimeout(() => pet.classList.remove('dizzy'), 3200); C.nextAct = performance.now() + 5000; }
     if (performance.now() - d.t < 220 && Math.hypot(d.vx, d.vy) < 200) { if (MOBILE) { C.vx = 0; C.vy = -260; purr(); } else { C.vx = 0; C.vy = -380; say(lang === 'tr' ? 'miyav ♥' : 'meow ♥'); } }
     else { C.vx = Math.max(-500, Math.min(500, d.vx)); C.vy = Math.max(-700, Math.min(500, d.vy)); } };
@@ -425,7 +425,7 @@
     const names = lang === 'tr' ? COATS.map(c => c[2]) : ['gray', 'orange', 'black', 'cream'];
     say(`${lang === 'tr' ? 'kedi' : 'cat'}.${names[(coat + 3) % 4]} → .${names[coat]} ✓`, 2200);
   }
-  pet.addEventListener('click', () => { const t = performance.now(); taps = taps.filter(x => t - x < 1600); taps.push(t); if (taps.length >= 5) { taps = []; recoat(); } });
+  pet.addEventListener('click', () => { if (MOBILE) purr(); const t = performance.now(); taps = taps.filter(x => t - x < 1600); taps.push(t); if (taps.length >= 5) { taps = []; recoat(); } });
   // stroke the cat (move the pointer back and forth over it) and it purrs
   let stroke = 0, lastSX = null, loveT = 0, heartT = 0;
   function purr() {
@@ -525,7 +525,29 @@
     requestAnimationFrame(petTick);
   }
   C.ground = {top: VH(), left: -1e4, right: 1e4, el: null};
-  requestAnimationFrame(petTick);
+  if (!MOBILE) requestAnimationFrame(petTick);
+  else {
+    // phones: no physics loop. The cat sits on the bottom edge (pinned with CSS bottom), idles with CSS animations,
+    // purrs when tapped, strolls now and then, and walks after the laser with one CSS transition per move.
+    pet.classList.add('mob'); let mobX = 12, mobWalkT = 0;
+    const walkTo = (x, speed) => {
+      x = Math.max(4, Math.min(innerWidth - PW - 4, x)); const d = Math.abs(x - mobX); if (d < 6) return;
+      stopAct(); const dur = d / (speed || 45);
+      if (C.flipped !== (x < mobX)) { C.flipped = x < mobX; pet.classList.toggle('flip', C.flipped); }
+      pet.style.transitionDuration = dur.toFixed(2) + 's'; pet.style.transform = `translateX(${Math.round(x)}px)`; mobX = x;
+      pet.classList.add('walk'); pet.classList.toggle('run', !!laserOn); clearTimeout(mobWalkT);
+      mobWalkT = setTimeout(() => pet.classList.remove('walk', 'run'), dur * 1000);
+    };
+    var mobChase = () => { const n = performance.now(); if (n - (C.chT || 0) < 350) return; C.chT = n; walkTo(mx - PW / 2, 220); };
+    pet.style.transform = `translateX(${mobX}px)`;
+    setInterval(() => {
+      if (document.hidden || laserOn || C.act || pet.classList.contains('walk') || pet.classList.contains('love')) return;
+      const r = Math.random(), now = performance.now();
+      if (r < .3) walkTo(8 + Math.random() * Math.min(150, innerWidth * .4));
+      else if (r < .55) anim('lick', 3000, now); else if (r < .8) anim('yarnplay', 4400, now);
+      else if (r < .9) anim('stretch', 1700, now); else anim('lookaround', 1900, now);
+    }, 7000);
+  }
 
   // confetti when someone heads for the download
   function confetti(x, y) {
