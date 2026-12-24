@@ -198,13 +198,13 @@
     const bar = $('d-bar'), pct = $('d-pct');
     cancelAnimationFrame(pctRaf);
     bar.style.transition = 'none';
-    if (!animate) { bar.style.width = '100%'; pct.textContent = pctText(100); demo.classList.remove('run'); demo.classList.add('done'); return; }
-    bar.style.width = '0'; pct.textContent = pctText(0);
+    if (!animate) { bar.style.transform = 'scaleX(1)'; pct.textContent = pctText(100); demo.classList.remove('run'); demo.classList.add('done'); return; }
+    bar.style.transform = 'scaleX(0)'; pct.textContent = pctText(0);
     demo.classList.remove('done'); demo.classList.add('run');
     const t0 = performance.now(), D = 1600;
     const step = now => {
       const k = Math.min(1, (now - t0) / D), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
-      bar.style.width = (e * 100).toFixed(1) + '%'; pct.textContent = pctText(Math.round(e * 100));
+      bar.style.transform = `scaleX(${e.toFixed(3)})`; pct.textContent = pctText(Math.round(e * 100));
       if (k < 1) pctRaf = requestAnimationFrame(step);
       else { demo.classList.remove('run'); demo.classList.add('done'); }
     };
@@ -359,7 +359,7 @@
   });
   addEventListener('keydown', e => { if (laserOn && e.key === 'Escape') laserMode(false); });
   // touch screens: while the laser is on, a held finger moves the dot instead of scrolling the page
-  const tmove = e => { if (!laserOn || !e.touches.length || e.target.closest('#pet, button, a')) return; e.preventDefault(); const t = e.touches[0]; mx = t.clientX; my = t.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; if (C.simple) mobChase(); else wakeCat(); };
+  const tmove = e => { if (!laserOn || !e.touches.length || e.target.closest('#pet, button, a')) return; e.preventDefault(); const t = e.touches[0]; mx = t.clientX; my = t.clientY; mt = performance.now(); if (C.simple) { laser.style.transform = `translate(${mx}px,${my}px)`; }; if (C.simple) mobChase(); else wakeCat(); };
   // footer contact: mailto does nothing without a mail app, so also copy the address and offer Gmail
   $('contact-link').addEventListener('click', () => {
     try { navigator.clipboard && navigator.clipboard.writeText('convertapp.support@gmail.com').catch(() => {}); } catch (e) {}
@@ -458,7 +458,7 @@
   function stopAct() { if (!C.act) return; pet.classList.remove(C.act); C.act = null; }
   function anim(cls, ms, now) { stopAct(); C.act = cls; pet.classList.add(cls); setTimeout(() => { if (C.act === cls) stopAct(); }, ms); C.nextAct = now + ms + 3500 + Math.random() * 4000; }
   function doSomething(now, cx) {
-    const r = Math.random();
+    const r = Math.random(); C.plats = plats();
     const g = C.ground && C.ground.el ? C.ground : {left: 10, right: innerWidth - 10};
     if (r < .15) {                                  // wander somewhere on this ledge
       const lo = Math.max(4, g.left + 2), hi = Math.min(innerWidth - PW - 4, g.right - PW - 2);
@@ -479,7 +479,7 @@
   function petTick(now) {
     const dt = Math.min(0.05, (now - C.last) / 1000); C.last = now;
     if (now - platT > 2500 && now - lastScroll > 300 && !C.drag) measurePlats();
-    C.plats = plats();
+    if (!C.ground || laserOn || C.drag) C.plats = plats(); // only falling, dragging or chasing needs the ledge list
     if (MOBILE && !C.simple) { C.fs = (C.fs || 0) + (C.last0 ? Math.min(200, now - C.last0) : 16); C.fn = (C.fn || 0) + 1; C.last0 = now; if (C.fn >= 120) { if (C.fs / C.fn > 48) { goSimple(); return; } C.fs = C.fn = 0; } }
     if (!C.drag) {
       if (C.ground) {
@@ -531,6 +531,7 @@
     if (C.flipped !== (C.dir < 0)) { C.flipped = C.dir < 0; pet.classList.toggle('flip', C.flipped); }
     const tf = `translate(${Math.round(C.x)}px,${Math.round(C.y - PH + (MOBILE ? 0 : 2))}px)`;
     if (tf !== C.tf) { C.tf = tf; pet.style.transform = tf; } // write only when it moved
+    if (laserOn && (mx !== C.lmx || my !== C.lmy)) { C.lmx = mx; C.lmy = my; laser.style.transform = `translate(${mx}px,${my}px)`; }
     // nothing moving: stop the loop until a scroll, a touch, the laser or the next idle action wakes it
     const calm = C.ground && !C.drag && C.tx === null && !laserOn && C.mode !== 'walk' && C.mode !== 'air' && now - lastScroll > 400 && now - mt > 600;
     if (calm) { catRun = false; C.last0 = 0; clearTimeout(catSleepT); catSleepT = setTimeout(wakeCat, Math.max(250, (C.nextAct || 0) - now)); }
