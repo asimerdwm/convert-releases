@@ -415,7 +415,7 @@
   }, {passive: true});
   pet.addEventListener('pointerdown', e => { if (MOBILE) return; e.preventDefault(); C.drag = {lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, t: performance.now(), shake: 0, sx: 0, sy: 0}; pet.classList.remove('dizzy'); C.ground = null; setMode('air'); say(lang === 'tr' ? 'miyav!' : 'meow!', 1000); pet.setPointerCapture(e.pointerId); });
   const drop = () => { if (!C.drag) return; const d = C.drag; C.drag = null; C.wake = performance.now(); if (d.shake >= 6) { stopAct(); pet.classList.add('dizzy'); say(lang === 'tr' ? 'başım döndü @_@' : 'so dizzy @_@', 2400); clearTimeout(C.dzT); C.dzT = setTimeout(() => pet.classList.remove('dizzy'), 3200); C.nextAct = performance.now() + 5000; }
-    if (performance.now() - d.t < 220 && Math.hypot(d.vx, d.vy) < 200) { if (MOBILE) { C.vx = 0; C.vy = -260; purr(); } else { C.vx = 0; C.vy = -380; say(lang === 'tr' ? 'miyav ♥' : 'meow ♥'); } }
+    if (performance.now() - d.t < 220 && Math.hypot(d.vx, d.vy) < 200) { if (MOBILE) { C.vx = 0; C.vy = -260; purr(); } else { C.vx = 0; C.vy = 0; purr(); } }
     else { C.vx = Math.max(-500, Math.min(500, d.vx)); C.vy = Math.max(-700, Math.min(500, d.vy)); } };
   const COATS = [['#dfe3ea', '#c9ced8', 'gri'], ['#f2b46b', '#e09a4a', 'turuncu'], ['#3a3f4b', '#2a2e37', 'siyah'], ['#f6f1e8', '#e2d9c8', 'krem']];
   let coat = 0, taps = [];
