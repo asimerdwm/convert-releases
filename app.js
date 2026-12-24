@@ -343,6 +343,8 @@
   let laserOn = false, laserT = 0;
   function laserMode(on) {
     laserOn = on; laser.hidden = !on; document.body.classList.toggle('laser', on); clearTimeout(laserT);
+    if (on) { addEventListener('touchstart', tmove, {passive: false}); addEventListener('touchmove', tmove, {passive: false}); wakeCat(); }
+    else { removeEventListener('touchstart', tmove, {passive: false}); removeEventListener('touchmove', tmove, {passive: false}); }
     const gm = 'https://mail.google.com/mail/?view=cm&to=convertapp.support%40gmail.com&su=Convert.%20test';
     const mailNote = `${esc(T[lang].mail_copied)} <a href="${gm}" target="_blank" rel="noopener">${esc(T[lang].mail_gmail)}</a><br>`;
     egg.innerHTML = on ? `${esc(T[lang].egg_on)}<button type="button" id="egg-stop">${esc(T[lang].egg_stop)}</button>`
@@ -357,8 +359,7 @@
   });
   addEventListener('keydown', e => { if (laserOn && e.key === 'Escape') laserMode(false); });
   // touch screens: while the laser is on, a held finger moves the dot instead of scrolling the page
-  const tmove = e => { if (!laserOn || !e.touches.length || e.target.closest('#pet, button, a')) return; e.preventDefault(); const t = e.touches[0]; mx = t.clientX; my = t.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; if (MOBILE) mobChase(); };
-  addEventListener('touchstart', tmove, {passive: false}); addEventListener('touchmove', tmove, {passive: false});
+  const tmove = e => { if (!laserOn || !e.touches.length || e.target.closest('#pet, button, a')) return; e.preventDefault(); const t = e.touches[0]; mx = t.clientX; my = t.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; if (C.simple) mobChase(); else wakeCat(); };
   // footer contact: mailto does nothing without a mail app, so also copy the address and offer Gmail
   $('contact-link').addEventListener('click', () => {
     try { navigator.clipboard && navigator.clipboard.writeText('convertapp.support@gmail.com').catch(() => {}); } catch (e) {}
@@ -373,27 +374,33 @@
   // phones and tablets: a smaller cat that keeps to the bottom edge, so it never sits on top of text or buttons
   const MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
   // the real bottom of the fixed layer, read from a 0-size element pinned to bottom:0 (right on iOS too, toolbars or not);
-  // cached and refreshed on resize/scroll so no layout is read every frame
+  // cached and refreshed on resize (Safari's toolbars resize the visual viewport), never read per frame or per scroll
   const vb = document.createElement('div'); vb.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:0;pointer-events:none;visibility:hidden'; document.body.appendChild(vb);
   let vhCache = 0; const vhRead = () => { vhCache = Math.round(vb.getBoundingClientRect().top) || document.documentElement.clientHeight || innerHeight; };
-  vhRead(); addEventListener('resize', vhRead, {passive: true}); addEventListener('scroll', vhRead, {passive: true}); if (window.visualViewport) { visualViewport.addEventListener('resize', vhRead); visualViewport.addEventListener('scroll', vhRead); }
+  vhRead(); addEventListener('resize', vhRead, {passive: true}); if (window.visualViewport) visualViewport.addEventListener('resize', vhRead);
   const VH = () => vhCache;
   if (MOBILE) pet.classList.add('sm');
-  const PW = MOBILE ? 48 : 52, PH = MOBILE ? 41 : 44, G = 1700, WALK = MOBILE ? 55 : 75;
+  const PW = MOBILE ? 54 : 52, PH = MOBILE ? 46 : 44, G = 1700, WALK = MOBILE ? 55 : 75;
   const LEDGES = '.card, .card .btn, .card .state, .mail, .cat, .stat, .facts li, .demo, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
   const C = {x: 60, y: VH(), vx: 0, vy: 0, ground: null, dir: 1, mode: 'sit', last: performance.now(), wake: performance.now(), tx: null, drag: null, plats: [], pt: 0, sayT: 0, jumpT: 0};
   let mx = -1, my = -1, mt = 0;
   function say(t, ms) { bub.textContent = t; bub.classList.add('on'); clearTimeout(C.sayT); C.sayT = setTimeout(() => bub.classList.remove('on'), ms || 1600); }
   function setMode(m) { if (C.mode === m) return; C.mode = m; pet.classList.toggle('walk', m === 'walk'); pet.classList.toggle('sleep', m === 'sleep'); }
+  // ledges are measured once in page coordinates and re-measured only on resize and now and then while the page
+  // is not scrolling; each frame just subtracts scrollY, so the loop never forces a layout
+  let platDoc = [], platT = 0, lastScroll = 0;
+  function measurePlats() {
+    platDoc = []; const sy = scrollY;
+    document.querySelectorAll(LEDGES).forEach(el => { if (el.offsetParent === null) return; const r = el.getBoundingClientRect(); if (r.width > 50) platDoc.push({dt: r.top + sy, left: r.left, right: r.right, el}); });
+    platT = performance.now();
+  }
   function plats() {
-    const out = [{top: VH(), left: -1e4, right: 1e4, el: null}];
-    if (MOBILE && !laserOn) return out;
-    document.querySelectorAll(LEDGES).forEach(el => {
-      const r = el.getBoundingClientRect();
-      if (r.width > 50 && r.top > 70 && r.top < VH() - 20 && r.bottom > 0 && el.offsetParent !== null) out.push({top: r.top, left: r.left, right: r.right, el});
-    });
+    const out = [{top: VH(), left: -1e4, right: 1e4, el: null}], sy = scrollY, h = VH();
+    for (const p of platDoc) { const top = p.dt - sy; if (top > 70 && top < h - 20) out.push({top, left: p.left, right: p.right, el: p.el, dt: p.dt}); }
     return out;
   }
+  let rsT = 0; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { measurePlats(); wakeCat(); }, 150); }, {passive: true});
+  addEventListener('scroll', () => { lastScroll = performance.now(); wakeCat(); }, {passive: true});
   function jumpTo(p, tx) {
     const up = C.y - p.top, v0 = Math.sqrt(2 * G * Math.max(40, up + 34));
     const T = (v0 + Math.sqrt(Math.max(0, v0 * v0 - 2 * G * up))) / G;
@@ -413,7 +420,7 @@
     if (laserOn) { mx = e.clientX; my = e.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; return; }
     if (e.pointerType === 'mouse' || e.target.closest('a,button,#pet')) return;
   }, {passive: true});
-  pet.addEventListener('pointerdown', e => { if (MOBILE) return; e.preventDefault(); C.drag = {lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, t: performance.now(), shake: 0, sx: 0, sy: 0}; pet.classList.remove('dizzy'); C.ground = null; setMode('air'); say(lang === 'tr' ? 'miyav!' : 'meow!', 1000); pet.setPointerCapture(e.pointerId); });
+  pet.addEventListener('pointerdown', e => { if (C.simple) return; wakeCat(); e.preventDefault(); C.drag = {lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, t: performance.now(), shake: 0, sx: 0, sy: 0}; pet.classList.remove('dizzy'); C.ground = null; setMode('air'); say(lang === 'tr' ? 'miyav!' : 'meow!', 1000); pet.setPointerCapture(e.pointerId); });
   const drop = () => { if (!C.drag) return; const d = C.drag; C.drag = null; C.wake = performance.now(); if (d.shake >= 6) { stopAct(); pet.classList.add('dizzy'); say(lang === 'tr' ? 'başım döndü @_@' : 'so dizzy @_@', 2400); clearTimeout(C.dzT); C.dzT = setTimeout(() => pet.classList.remove('dizzy'), 3200); C.nextAct = performance.now() + 5000; }
     if (performance.now() - d.t < 220 && Math.hypot(d.vx, d.vy) < 200) { if (MOBILE) { C.vx = 0; C.vy = -260; purr(); } else { C.vx = 0; C.vy = 0; purr(); } }
     else { C.vx = Math.max(-500, Math.min(500, d.vx)); C.vy = Math.max(-700, Math.min(500, d.vy)); } };
@@ -425,7 +432,7 @@
     const names = lang === 'tr' ? COATS.map(c => c[2]) : ['gray', 'orange', 'black', 'cream'];
     say(`${lang === 'tr' ? 'kedi' : 'cat'}.${names[(coat + 3) % 4]} → .${names[coat]} ✓`, 2200);
   }
-  pet.addEventListener('click', () => { if (MOBILE) purr(); const t = performance.now(); taps = taps.filter(x => t - x < 1600); taps.push(t); if (taps.length >= 5) { taps = []; recoat(); } });
+  pet.addEventListener('click', () => { if (C.simple) purr(); const t = performance.now(); taps = taps.filter(x => t - x < 1600); taps.push(t); if (taps.length >= 5) { taps = []; recoat(); } });
   // stroke the cat (move the pointer back and forth over it) and it purrs
   let stroke = 0, lastSX = null, loveT = 0, heartT = 0;
   function purr() {
@@ -452,9 +459,9 @@
   function anim(cls, ms, now) { stopAct(); C.act = cls; pet.classList.add(cls); setTimeout(() => { if (C.act === cls) stopAct(); }, ms); C.nextAct = now + ms + 3500 + Math.random() * 4000; }
   function doSomething(now, cx) {
     const r = Math.random();
-    const g = C.ground && C.ground.el ? C.ground.el.getBoundingClientRect() : {left: 10, right: innerWidth - 10};
+    const g = C.ground && C.ground.el ? C.ground : {left: 10, right: innerWidth - 10};
     if (r < .22) {                                  // wander somewhere on this ledge
-      const lo = Math.max(4, g.left + 2), hi = MOBILE ? Math.min(innerWidth * .35, 140) : Math.min(innerWidth - PW - 4, g.right - PW - 2);
+      const lo = Math.max(4, g.left + 2), hi = Math.min(innerWidth - PW - 4, g.right - PW - 2);
       if (hi - lo > 40) { C.tx = lo + Math.random() * (hi - lo); C.wander = true; }
       C.nextAct = now + 4000 + Math.random() * 4000;
     } else if (r < .27) {                           // now and then, hop to another ledge close by
@@ -471,12 +478,14 @@
   }
   function petTick(now) {
     const dt = Math.min(0.05, (now - C.last) / 1000); C.last = now;
-    if (now - C.pt > 250) { C.plats = plats(); C.pt = now; }
+    if (now - platT > 2500 && now - lastScroll > 300 && !C.drag) measurePlats();
+    C.plats = plats();
+    if (MOBILE && !C.simple) { C.fs = (C.fs || 0) + (C.last0 ? Math.min(200, now - C.last0) : 16); C.fn = (C.fn || 0) + 1; C.last0 = now; if (C.fn >= 120) { if (C.fs / C.fn > 48) { goSimple(); return; } C.fs = C.fn = 0; } }
     if (!C.drag) {
       if (C.ground) {
         // stay glued to the ledge as the page scrolls
         let top = VH(), left = -1e4, right = 1e4;
-        if (C.ground.el) { const r = C.ground.el.getBoundingClientRect(); top = r.top; left = r.left; right = r.right; }
+        if (C.ground.el) { top = C.ground.dt - scrollY; left = C.ground.left; right = C.ground.right; }
         const cx = C.x + PW / 2;
         if (C.ground.el && (top < 66 || top > VH() || cx < left - 6 || cx > right + 6)) { C.ground = null; C.vy = 0; setMode('air'); }
         else {
@@ -522,14 +531,24 @@
     if (C.flipped !== (C.dir < 0)) { C.flipped = C.dir < 0; pet.classList.toggle('flip', C.flipped); }
     const tf = `translate(${Math.round(C.x)}px,${Math.round(C.y - PH + (MOBILE ? 0 : 2))}px)`;
     if (tf !== C.tf) { C.tf = tf; pet.style.transform = tf; } // write only when it moved
-    requestAnimationFrame(petTick);
+    // nothing moving: stop the loop until a scroll, a touch, the laser or the next idle action wakes it
+    const calm = C.ground && !C.drag && C.tx === null && !laserOn && C.mode !== 'walk' && C.mode !== 'air' && now - lastScroll > 400 && now - mt > 600;
+    if (calm) { catRun = false; C.last0 = 0; clearTimeout(catSleepT); catSleepT = setTimeout(wakeCat, Math.max(250, (C.nextAct || 0) - now)); }
+    else requestAnimationFrame(petTick);
   }
+  let catRun = false, catSleepT = 0;
+  function wakeCat() { if (catRun || C.simple) return; catRun = true; clearTimeout(catSleepT); C.last = performance.now(); C.last0 = 0; requestAnimationFrame(petTick); }
   C.ground = {top: VH(), left: -1e4, right: 1e4, el: null};
-  if (!MOBILE) requestAnimationFrame(petTick);
-  else {
-    // phones: no physics loop. The cat sits on the bottom edge (pinned with CSS bottom), idles with CSS animations,
+  if (MOBILE) C.x = Math.round(Math.min(90, innerWidth * .18));
+  measurePlats(); addEventListener('load', measurePlats); wakeCat();
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') wakeCat(); }, {passive: true});
+  // if a phone cannot keep up (under ~20 fps on average), fall back to the simple cat below
+  function goSimple() {
+    C.simple = true; catRun = false; clearTimeout(catSleepT); C.ground = {top: VH(), left: -1e4, right: 1e4, el: null};
+    pet.style.transform = '';
+    // simple cat: no physics loop. It sits on the bottom edge (pinned with CSS bottom), idles with CSS animations,
     // purrs when tapped, strolls now and then, and walks after the laser with one CSS transition per move.
-    pet.classList.add('mob'); let mobX = Math.round(Math.min(90, innerWidth * .18)), mobWalkT = 0;
+    pet.classList.add('mob'); let mobX = Math.max(4, Math.min(innerWidth - PW - 4, Math.round(C.x))), mobWalkT = 0;
     const walkTo = (x, speed) => {
       x = Math.max(4, Math.min(innerWidth - PW - 4, x)); const d = Math.abs(x - mobX); if (d < 6) return;
       stopAct(); const dur = d / (speed || 45);
@@ -538,7 +557,7 @@
       pet.classList.add('walk'); pet.classList.toggle('run', !!laserOn); clearTimeout(mobWalkT);
       mobWalkT = setTimeout(() => pet.classList.remove('walk', 'run'), dur * 1000);
     };
-    var mobChase = () => { const n = performance.now(); if (n - (C.chT || 0) < 350) return; C.chT = n; walkTo(mx - PW / 2, 220); };
+    mobChase = () => { const n = performance.now(); if (n - (C.chT || 0) < 350) return; C.chT = n; walkTo(mx - PW / 2, 220); };
     pet.style.transform = `translateX(${mobX}px)`;
     setInterval(() => {
       if (document.hidden || laserOn || C.act || pet.classList.contains('walk') || pet.classList.contains('love')) return;
@@ -548,6 +567,7 @@
       else if (r < .9) anim('stretch', 1700, now); else anim('lookaround', 1900, now);
     }, 7000);
   }
+  var mobChase = () => {};
 
   // confetti when someone heads for the download
   function confetti(x, y) {
