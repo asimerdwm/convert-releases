@@ -285,7 +285,7 @@
     const fwd = i > fcur || (fcur === n - 1 && i === 0);
     fts.forEach((f, k) => { f.classList.toggle('on', k === i); f.classList.toggle('left', k !== i && (k === fcur ? fwd : !fwd)); });
     fcur = i;
-    track.style.transform = `translateX(${-100 * i}%)`;
+    track.style.transform = `translate3d(${-Math.round(track.parentElement.clientWidth * i)}px,0,0)`;
     fbtn.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
     if (user) fheld = Date.now();
     fplay();
@@ -305,7 +305,7 @@
   // swipe and mouse drag on the phone
   let px = null, pdx = 0;
   fph.addEventListener('pointerdown', e => { px = e.clientX; pdx = 0; fph.classList.add('drag'); track.classList.add('drag'); fheld = Date.now(); fph.setPointerCapture(e.pointerId); });
-  fph.addEventListener('pointermove', e => { if (px === null) return; pdx = e.clientX - px; track.style.transform = `translateX(calc(${-100 * fcur}% + ${pdx}px))`; });
+  fph.addEventListener('pointermove', e => { if (px === null) return; pdx = e.clientX - px; track.style.transform = `translate3d(${Math.round(-track.parentElement.clientWidth * fcur + pdx)}px,0,0)`; });
   const pend = () => { if (px === null) return; px = null; fph.classList.remove('drag'); track.classList.remove('drag');
     if (pdx < -40) fgo(fcur + 1, true); else if (pdx > 40) fgo(fcur - 1, true); else fgo(fcur, true); };
   fph.addEventListener('pointerup', pend); fph.addEventListener('pointercancel', pend);
@@ -313,7 +313,7 @@
   fObs.observe($('fstage'));
   const fbox = document.querySelector('.ftexts');
   const fsize = () => { fbox.style.height = Math.max(...fts.map(f => f.offsetHeight)) + 'px'; };
-  addEventListener('resize', fsize); fsize();
+  addEventListener('resize', () => { fsize(); track.classList.add('drag'); track.style.transform = `translate3d(${-Math.round(track.parentElement.clientWidth * fcur)}px,0,0)`; requestAnimationFrame(() => track.classList.remove('drag')); }); fsize();
   fgo(0);
 
   // gentle reveal on scroll
@@ -360,17 +360,18 @@
   // a small cat with simple physics: it stands on the tops of cards and buttons, walks, jumps up to ledges,
   // falls off edges, follows the pointer only loosely, naps, and can be picked up and dropped
   const pet = $('pet'), bub = $('pet-bub');
+  const VH = () => document.documentElement.clientHeight || innerHeight; // visible height, without a horizontal scrollbar
   const PW = 52, PH = 44, G = 1700, WALK = 75;
-  const LEDGES = '.card, .cat, .stat, .facts li, .demo, .feat, .phone, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
-  const C = {x: 60, y: innerHeight, vx: 0, vy: 0, ground: null, dir: 1, mode: 'sit', last: performance.now(), wake: performance.now(), tx: null, drag: null, plats: [], pt: 0, sayT: 0, jumpT: 0};
+  const LEDGES = '.card, .card .btn, .card .state, .mail, .cat, .stat, .facts li, .demo, .feat, .phone, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
+  const C = {x: 60, y: VH(), vx: 0, vy: 0, ground: null, dir: 1, mode: 'sit', last: performance.now(), wake: performance.now(), tx: null, drag: null, plats: [], pt: 0, sayT: 0, jumpT: 0};
   let mx = -1, my = -1, mt = 0;
   function say(t, ms) { bub.textContent = t; bub.classList.add('on'); clearTimeout(C.sayT); C.sayT = setTimeout(() => bub.classList.remove('on'), ms || 1600); }
   function setMode(m) { if (C.mode === m) return; C.mode = m; pet.classList.toggle('walk', m === 'walk'); pet.classList.toggle('sleep', m === 'sleep'); }
   function plats() {
-    const out = [{top: innerHeight, left: -1e4, right: 1e4, el: null}];
+    const out = [{top: VH(), left: -1e4, right: 1e4, el: null}];
     document.querySelectorAll(LEDGES).forEach(el => {
       const r = el.getBoundingClientRect();
-      if (r.width > 50 && r.top > 70 && r.top < innerHeight - 20 && r.bottom > 0 && el.offsetParent !== null) out.push({top: r.top, left: r.left, right: r.right, el});
+      if (r.width > 50 && r.top > 70 && r.top < VH() - 20 && r.bottom > 0 && el.offsetParent !== null) out.push({top: r.top, left: r.left, right: r.right, el});
     });
     return out;
   }
@@ -383,7 +384,7 @@
   function hopHere() { if (C.ground !== undefined && C.mode !== 'air' && !C.drag) { C.vy = -420; C.vx = 0; C.ground = null; setMode('air'); } }
   function petVisit(el) { const r = el.getBoundingClientRect(); C.tx = r.right + 4; C.visit = performance.now(); C.wake = performance.now(); say('♥', 2200); }
   addEventListener('pointermove', e => {
-    if (C.drag) { C.drag.vx = (e.clientX - C.drag.lx) * 30; C.drag.vy = (e.clientY - C.drag.ly) * 30; C.drag.lx = e.clientX; C.drag.ly = e.clientY; C.x = Math.max(0, Math.min(innerWidth - PW, e.clientX - PW / 2)); C.y = Math.max(PH + 4, Math.min(innerHeight, e.clientY + PH / 2)); return; }
+    if (C.drag) { const ddx = e.clientX - C.drag.lx, ddy = e.clientY - C.drag.ly; const sx = Math.sign(ddx), sy = Math.sign(ddy); if (Math.abs(ddx) > 4 && sx && C.drag.sx && sx !== C.drag.sx) C.drag.shake++; if (Math.abs(ddy) > 4 && sy && C.drag.sy && sy !== C.drag.sy) C.drag.shake++; if (Math.abs(ddx) > 4) C.drag.sx = sx; if (Math.abs(ddy) > 4) C.drag.sy = sy; C.drag.vx = (e.clientX - C.drag.lx) * 30; C.drag.vy = (e.clientY - C.drag.ly) * 30; C.drag.lx = e.clientX; C.drag.ly = e.clientY; C.x = Math.max(0, Math.min(innerWidth - PW, e.clientX - PW / 2)); C.y = Math.max(PH + 4, Math.min(VH(), e.clientY + PH / 2)); return; }
     if (e.pointerType !== 'mouse' && !laserOn) return;
     mx = e.clientX; my = e.clientY; mt = performance.now();
     if (laserOn) laser.style.transform = `translate(${mx}px,${my}px)`;
@@ -393,8 +394,8 @@
     if (laserOn) { mx = e.clientX; my = e.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; return; }
     if (e.pointerType === 'mouse' || e.target.closest('a,button,#pet')) return;
   }, {passive: true});
-  pet.addEventListener('pointerdown', e => { e.preventDefault(); C.drag = {lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, t: performance.now()}; C.ground = null; setMode('air'); say(lang === 'tr' ? 'miyav!' : 'meow!', 1000); pet.setPointerCapture(e.pointerId); });
-  const drop = () => { if (!C.drag) return; const d = C.drag; C.drag = null; C.wake = performance.now();
+  pet.addEventListener('pointerdown', e => { e.preventDefault(); C.drag = {lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, t: performance.now(), shake: 0, sx: 0, sy: 0}; pet.classList.remove('dizzy'); C.ground = null; setMode('air'); say(lang === 'tr' ? 'miyav!' : 'meow!', 1000); pet.setPointerCapture(e.pointerId); });
+  const drop = () => { if (!C.drag) return; const d = C.drag; C.drag = null; C.wake = performance.now(); if (d.shake >= 6) { stopAct(); pet.classList.add('dizzy'); say(lang === 'tr' ? 'başım döndü @_@' : 'so dizzy @_@', 2400); clearTimeout(C.dzT); C.dzT = setTimeout(() => pet.classList.remove('dizzy'), 3200); C.nextAct = performance.now() + 5000; }
     if (performance.now() - d.t < 220 && Math.hypot(d.vx, d.vy) < 200) { C.vx = 0; C.vy = -380; say(lang === 'tr' ? 'miyav ♥' : 'meow ♥'); }
     else { C.vx = Math.max(-500, Math.min(500, d.vx)); C.vy = Math.max(-700, Math.min(500, d.vy)); } };
   const COATS = [['#dfe3ea', '#c9ced8', 'gri'], ['#f2b46b', '#e09a4a', 'turuncu'], ['#3a3f4b', '#2a2e37', 'siyah'], ['#f6f1e8', '#e2d9c8', 'krem']];
@@ -429,20 +430,21 @@
   function doSomething(now, cx) {
     const r = Math.random();
     const g = C.ground && C.ground.el ? C.ground.el.getBoundingClientRect() : {left: 10, right: innerWidth - 10};
-    if (r < .3) {                                   // wander somewhere on this ledge
+    if (r < .22) {                                  // wander somewhere on this ledge
       const lo = Math.max(4, g.left + 2), hi = Math.min(innerWidth - PW - 4, g.right - PW - 2);
       if (hi - lo > 40) { C.tx = lo + Math.random() * (hi - lo); C.wander = true; }
       C.nextAct = now + 4000 + Math.random() * 4000;
-    } else if (r < .35) {                           // now and then, hop to another ledge close by
+    } else if (r < .27) {                           // now and then, hop to another ledge close by
       const opts = C.plats.filter(p => p.el && p.el !== (C.ground && C.ground.el) && Math.abs(p.top - C.y) > 24 && p.top > C.y - 120 && p.top < C.y + 160 &&
         p.right - p.left > PW + 10 && Math.min(Math.abs(p.left - cx), Math.abs(p.right - cx), (cx > p.left && cx < p.right) ? 0 : 1e9) < 320);
       if (opts.length) { const p = opts[Math.floor(Math.random() * opts.length)]; const tx = Math.max(p.left + 4, Math.min(p.right - PW - 4, cx + (Math.random() - .5) * 120 - PW / 2)); C.jumpT = now; jumpTo(p, tx); C.nextAct = now + 5000 + Math.random() * 3000; }
       else C.nextAct = now + 1500;
-    } else if (r < .68) anim('lick', 3000, now);
-    else if (r < .74) anim('wash', 2100, now);
-    else if (r < .84) anim('stretch', 1700, now);
-    else if (r < .94) anim('lookaround', 1900, now);
-    else C.nextAct = now + 6000;            // just sit
+    } else if (r < .55) anim('lick', 3000, now);
+    else if (r < .8) anim('yarnplay', 4400, now);
+    else if (r < .86) anim('wash', 2100, now);
+    else if (r < .92) anim('stretch', 1700, now);
+    else if (r < .97) anim('lookaround', 1900, now);
+    else C.nextAct = now + 4000; // just sit
   }
   function petTick(now) {
     const dt = Math.min(0.05, (now - C.last) / 1000); C.last = now;
@@ -450,10 +452,10 @@
     if (!C.drag) {
       if (C.ground) {
         // stay glued to the ledge as the page scrolls
-        let top = innerHeight, left = -1e4, right = 1e4;
+        let top = VH(), left = -1e4, right = 1e4;
         if (C.ground.el) { const r = C.ground.el.getBoundingClientRect(); top = r.top; left = r.left; right = r.right; }
         const cx = C.x + PW / 2;
-        if (C.ground.el && (top < 66 || top > innerHeight || cx < left - 6 || cx > right + 6)) { C.ground = null; C.vy = 0; setMode('air'); }
+        if (C.ground.el && (top < 66 || top > VH() || cx < left - 6 || cx > right + 6)) { C.ground = null; C.vy = 0; setMode('air'); }
         else {
           C.y = top;
           // decide where to go: the pointer, loosely, when it is close and moving; otherwise rest
@@ -468,13 +470,13 @@
             // jump up when the pointer is clearly above and a ledge is in reach
             if (laserOn && mt && my < C.y - 60 && now - C.jumpT > 600) {
               const dist = p => mx < p.left ? p.left - mx : mx > p.right ? mx - p.right : 0;
-              const up = C.plats.filter(p => p.el && p.top < C.y - 30 && p.top > C.y - (laserOn ? 430 : 190) && (laserOn || (mx > p.left && mx < p.right)) && Math.abs((p.left + p.right) / 2 - cx) < 420)
+              const up = C.plats.filter(p => p.el && p.top < C.y - 30 && p.top > C.y - (laserOn ? 620 : 190) && (laserOn || (mx > p.left && mx < p.right)) && Math.abs((p.left + p.right) / 2 - cx) < 420)
                 .sort((a, b) => laserOn ? dist(a) - dist(b) || a.top - b.top : b.top - a.top)[0];
-              if (up) { C.jumpT = now; jumpTo(up, Math.max(up.left + 4, Math.min(up.right - PW - 4, mx - PW / 2))); }
+              if (up) { C.jumpT = now; jumpTo(up, Math.max(up.left + 4, Math.min(up.right - PW - 4, mx - PW / 2))); } else if (now - C.jumpT > 1600 && Math.abs(mx - cx) < 120) { C.jumpT = now; C.vy = -Math.sqrt(2 * G * Math.min(520, C.y - my)); C.vx = (mx - cx) * 1.2; C.ground = null; setMode('air'); say(lang === 'tr' ? 'hap!' : 'got it!', 700); }
             }
           } else if (C.mode === 'walk') setMode('sit');
           if (C.mode === 'sit' && !C.act && idle > 28000 && now > C.nextAct - 500) { setMode('sleep'); say('z z z', 2600); }
-          if (C.mode === 'sit' && !C.act && !laserOn && now > C.nextAct) doSomething(now, cx);
+          if (C.mode === 'sit' && !C.act && !laserOn && !pet.classList.contains('dizzy') && now > C.nextAct && now - Math.max(mt, C.wake) > 5000) doSomething(now, cx);
         }
       } else {
         const py = C.y;
@@ -487,16 +489,16 @@
         }
         if (C.y < 70 && C.vy < 0) C.vy = Math.abs(C.vy) * .2;
         // never fall out of the window: the bottom edge is always a floor
-        if (C.y >= innerHeight && C.vy >= 0) { C.y = innerHeight; C.vy = 0; C.vx = 0; C.ground = {top: innerHeight, left: -1e4, right: 1e4, el: null}; setMode('sit'); C.wake = now; }
+        if (C.y >= VH() && C.vy >= 0) { C.y = VH(); C.vy = 0; C.vx = 0; C.ground = {top: VH(), left: -1e4, right: 1e4, el: null}; setMode('sit'); C.wake = now; }
       }
     }
     if (Math.abs(C.vx) > 20 && !C.ground) C.dir = C.vx > 0 ? 1 : -1;
-    if (!isFinite(C.x) || !isFinite(C.y) || C.y > innerHeight + 5 || C.x < -PW || C.x > innerWidth) { C.x = Math.max(0, Math.min(innerWidth - PW, isFinite(C.x) ? C.x : 60)); C.y = innerHeight; C.vx = C.vy = 0; C.ground = {top: innerHeight, left: -1e4, right: 1e4, el: null}; setMode('sit'); }
+    if (!isFinite(C.x) || !isFinite(C.y) || C.y > VH() + 5 || C.x < -PW || C.x > innerWidth) { C.x = Math.max(0, Math.min(innerWidth - PW, isFinite(C.x) ? C.x : 60)); C.y = VH(); C.vx = C.vy = 0; C.ground = {top: VH(), left: -1e4, right: 1e4, el: null}; setMode('sit'); }
     pet.classList.toggle('flip', C.dir < 0);
     pet.style.transform = `translate3d(${C.x.toFixed(1)}px,${(C.y - PH + 2).toFixed(1)}px,0)`;
     requestAnimationFrame(petTick);
   }
-  C.ground = {top: innerHeight, left: -1e4, right: 1e4, el: null};
+  C.ground = {top: VH(), left: -1e4, right: 1e4, el: null};
   requestAnimationFrame(petTick);
 
   // confetti when someone heads for the download
