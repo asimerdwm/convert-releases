@@ -366,5 +366,6 @@ section[id]{scroll-margin-top:84px}
 .contact-note{display:block;flex-basis:100%;margin-top:8px;font-size:14px;color:var(--mute)}
 .contact-note a{color:var(--link)}
 #pet.still .tail,#pet.still .eye{animation-play-state:paused}
-#pet.sm{width:40px;height:34px}
+#pet.sm{width:40px;height:34px;will-change:transform}
 #pet.sm .bub{font-size:12px;padding:4px 8px}
+@media(pointer:coarse){#pet .tail{animation-duration:3.2s}#pet .bub{transition:opacity .25s}}
