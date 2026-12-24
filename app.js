@@ -248,7 +248,7 @@
   }
 
   // how it works: auto-playing conversion steps beside one phone
-  const scrs = [...document.querySelectorAll('.app .scr')];
+  const scrs = [...document.querySelectorAll('#how .app .scr')];
   const items = [...document.querySelectorAll('.steps5 li')];
   const DUR = [3600, 3200, 3200, 3600, 5200];
   let hstep = 0, htimer = 0, visible = false, held = 0, busyT = 0;
@@ -367,8 +367,11 @@
   // a small cat with simple physics: it stands on the tops of cards and buttons, walks, jumps up to ledges,
   // falls off edges, follows the pointer only loosely, naps, and can be picked up and dropped
   const pet = $('pet'), bub = $('pet-bub');
-  const VH = () => document.documentElement.clientHeight || innerHeight; // visible height, without a horizontal scrollbar
-  const PW = 52, PH = 44, G = 1700, WALK = 75;
+  // phones and tablets: a smaller cat that keeps to the bottom edge, so it never sits on top of text or buttons
+  const MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
+  const VH = () => Math.round((MOBILE && window.visualViewport ? visualViewport.height : document.documentElement.clientHeight) || innerHeight);
+  if (MOBILE) pet.classList.add('sm');
+  const PW = MOBILE ? 40 : 52, PH = MOBILE ? 34 : 44, G = 1700, WALK = MOBILE ? 55 : 75;
   const LEDGES = '.card, .card .btn, .card .state, .mail, .cat, .stat, .facts li, .demo, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
   const C = {x: 60, y: VH(), vx: 0, vy: 0, ground: null, dir: 1, mode: 'sit', last: performance.now(), wake: performance.now(), tx: null, drag: null, plats: [], pt: 0, sayT: 0, jumpT: 0};
   let mx = -1, my = -1, mt = 0;
@@ -376,6 +379,7 @@
   function setMode(m) { if (C.mode === m) return; C.mode = m; pet.classList.toggle('walk', m === 'walk'); pet.classList.toggle('sleep', m === 'sleep'); }
   function plats() {
     const out = [{top: VH(), left: -1e4, right: 1e4, el: null}];
+    if (MOBILE) return out;
     document.querySelectorAll(LEDGES).forEach(el => {
       const r = el.getBoundingClientRect();
       if (r.width > 50 && r.top > 70 && r.top < VH() - 20 && r.bottom > 0 && el.offsetParent !== null) out.push({top: r.top, left: r.left, right: r.right, el});
@@ -403,7 +407,7 @@
   }, {passive: true});
   pet.addEventListener('pointerdown', e => { e.preventDefault(); C.drag = {lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, t: performance.now(), shake: 0, sx: 0, sy: 0}; pet.classList.remove('dizzy'); C.ground = null; setMode('air'); say(lang === 'tr' ? 'miyav!' : 'meow!', 1000); pet.setPointerCapture(e.pointerId); });
   const drop = () => { if (!C.drag) return; const d = C.drag; C.drag = null; C.wake = performance.now(); if (d.shake >= 6) { stopAct(); pet.classList.add('dizzy'); say(lang === 'tr' ? 'başım döndü @_@' : 'so dizzy @_@', 2400); clearTimeout(C.dzT); C.dzT = setTimeout(() => pet.classList.remove('dizzy'), 3200); C.nextAct = performance.now() + 5000; }
-    if (performance.now() - d.t < 220 && Math.hypot(d.vx, d.vy) < 200) { C.vx = 0; C.vy = -380; say(lang === 'tr' ? 'miyav ♥' : 'meow ♥'); }
+    if (performance.now() - d.t < 220 && Math.hypot(d.vx, d.vy) < 200) { if (MOBILE) { C.vx = 0; C.vy = -260; purr(); } else { C.vx = 0; C.vy = -380; say(lang === 'tr' ? 'miyav ♥' : 'meow ♥'); } }
     else { C.vx = Math.max(-500, Math.min(500, d.vx)); C.vy = Math.max(-700, Math.min(500, d.vy)); } };
   const COATS = [['#dfe3ea', '#c9ced8', 'gri'], ['#f2b46b', '#e09a4a', 'turuncu'], ['#3a3f4b', '#2a2e37', 'siyah'], ['#f6f1e8', '#e2d9c8', 'krem']];
   let coat = 0, taps = [];
@@ -416,16 +420,20 @@
   pet.addEventListener('click', () => { const t = performance.now(); taps = taps.filter(x => t - x < 1600); taps.push(t); if (taps.length >= 5) { taps = []; recoat(); } });
   // stroke the cat (move the pointer back and forth over it) and it purrs
   let stroke = 0, lastSX = null, loveT = 0, heartT = 0;
+  function purr() {
+    stopAct(); C.wake = performance.now();
+    if (!pet.classList.contains('love')) say(lang === 'tr' ? 'mırr ♥' : 'purr ♥', 1400);
+    pet.classList.add('love'); clearTimeout(loveT); loveT = setTimeout(() => pet.classList.remove('love'), 1800);
+    if (performance.now() - heartT > 260) { heartT = performance.now(); const hh = document.createElement('span'); hh.className = 'heart'; hh.textContent = '♥'; hh.style.setProperty('--hx', (Math.random() * 30 - 15) + 'px'); pet.appendChild(hh); setTimeout(() => hh.remove(), 1400); }
+    C.nextAct = performance.now() + 4000;
+  }
   pet.addEventListener('pointermove', e => {
     if (C.drag || e.pointerType !== 'mouse') return;
     if (lastSX !== null) stroke += Math.abs(e.clientX - lastSX);
     lastSX = e.clientX;
     if (stroke > 110) {
       stroke = 0; stopAct(); if (C.mode === 'sleep') setMode('sit'); C.wake = performance.now(); C.tx = null;
-      if (!pet.classList.contains('love')) say(lang === 'tr' ? 'mırr ♥' : 'purr ♥', 1400);
-      pet.classList.add('love'); clearTimeout(loveT); loveT = setTimeout(() => pet.classList.remove('love'), 1800);
-      if (performance.now() - heartT > 260) { heartT = performance.now(); const hh = document.createElement('span'); hh.className = 'heart'; hh.textContent = '♥'; hh.style.setProperty('--hx', (Math.random() * 30 - 15) + 'px'); pet.appendChild(hh); setTimeout(() => hh.remove(), 1400); }
-      C.nextAct = performance.now() + 4000;
+      purr();
     }
   });
   pet.addEventListener('pointerleave', () => { lastSX = null; stroke = 0; });
@@ -438,7 +446,7 @@
     const r = Math.random();
     const g = C.ground && C.ground.el ? C.ground.el.getBoundingClientRect() : {left: 10, right: innerWidth - 10};
     if (r < .22) {                                  // wander somewhere on this ledge
-      const lo = Math.max(4, g.left + 2), hi = Math.min(innerWidth - PW - 4, g.right - PW - 2);
+      const lo = Math.max(4, g.left + 2), hi = MOBILE ? Math.min(innerWidth * .35, 140) : Math.min(innerWidth - PW - 4, g.right - PW - 2);
       if (hi - lo > 40) { C.tx = lo + Math.random() * (hi - lo); C.wander = true; }
       C.nextAct = now + 4000 + Math.random() * 4000;
     } else if (r < .27) {                           // now and then, hop to another ledge close by
