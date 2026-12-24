@@ -356,6 +356,9 @@
     if (!laserOn) laserMode(false);
   });
   addEventListener('keydown', e => { if (laserOn && e.key === 'Escape') laserMode(false); });
+  // touch screens: while the laser is on, a held finger moves the dot instead of scrolling the page
+  const tmove = e => { if (!laserOn || !e.touches.length || e.target.closest('#pet, button, a')) return; e.preventDefault(); const t = e.touches[0]; mx = t.clientX; my = t.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; };
+  addEventListener('touchstart', tmove, {passive: false}); addEventListener('touchmove', tmove, {passive: false});
   // footer contact: mailto does nothing without a mail app, so also copy the address and offer Gmail
   $('contact-link').addEventListener('click', () => {
     try { navigator.clipboard && navigator.clipboard.writeText('convertapp.support@gmail.com').catch(() => {}); } catch (e) {}
@@ -369,7 +372,12 @@
   const pet = $('pet'), bub = $('pet-bub');
   // phones and tablets: a smaller cat that keeps to the bottom edge, so it never sits on top of text or buttons
   const MOBILE = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
-  const VH = () => Math.round((MOBILE && window.visualViewport ? visualViewport.height : document.documentElement.clientHeight) || innerHeight);
+  // the real bottom of the fixed layer, read from a 0-size element pinned to bottom:0 (right on iOS too, toolbars or not);
+  // cached and refreshed on resize/scroll so no layout is read every frame
+  const vb = document.createElement('div'); vb.style.cssText = 'position:fixed;left:0;bottom:0;width:0;height:0;pointer-events:none;visibility:hidden'; document.body.appendChild(vb);
+  let vhCache = 0; const vhRead = () => { vhCache = Math.round(vb.getBoundingClientRect().top) || document.documentElement.clientHeight || innerHeight; };
+  vhRead(); addEventListener('resize', vhRead, {passive: true}); addEventListener('scroll', vhRead, {passive: true}); if (window.visualViewport) { visualViewport.addEventListener('resize', vhRead); visualViewport.addEventListener('scroll', vhRead); }
+  const VH = () => vhCache;
   if (MOBILE) pet.classList.add('sm');
   const PW = MOBILE ? 40 : 52, PH = MOBILE ? 34 : 44, G = 1700, WALK = MOBILE ? 55 : 75;
   const LEDGES = '.card, .card .btn, .card .state, .mail, .cat, .stat, .facts li, .demo, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
@@ -379,7 +387,7 @@
   function setMode(m) { if (C.mode === m) return; C.mode = m; pet.classList.toggle('walk', m === 'walk'); pet.classList.toggle('sleep', m === 'sleep'); }
   function plats() {
     const out = [{top: VH(), left: -1e4, right: 1e4, el: null}];
-    if (MOBILE) return out;
+    if (MOBILE && !laserOn) return out;
     document.querySelectorAll(LEDGES).forEach(el => {
       const r = el.getBoundingClientRect();
       if (r.width > 50 && r.top > 70 && r.top < VH() - 20 && r.bottom > 0 && el.offsetParent !== null) out.push({top: r.top, left: r.left, right: r.right, el});
@@ -512,7 +520,7 @@
     // over a phone picture, freeze the tail and blink so the picture underneath is not repainted every frame
     if (!MOBILE && now - (C.ovT || 0) > 300) { C.ovT = now; const cx2 = C.x + PW / 2, cy2 = C.y - PH / 2; C.over = [...document.querySelectorAll('.phone')].some(el => { const r = el.getBoundingClientRect(); return cx2 > r.left - 30 && cx2 < r.right + 30 && cy2 > r.top - 30 && cy2 < r.bottom + 30; }); pet.classList.toggle('still', C.over && !C.drag); }
     if (C.flipped !== (C.dir < 0)) { C.flipped = C.dir < 0; pet.classList.toggle('flip', C.flipped); }
-    const tf = `translate(${Math.round(C.x)}px,${Math.round(C.y - PH + 2)}px)`;
+    const tf = `translate(${Math.round(C.x)}px,${Math.round(C.y - PH + (MOBILE ? 0 : 2))}px)`;
     if (tf !== C.tf) { C.tf = tf; pet.style.transform = tf; } // write only when it moved
     requestAnimationFrame(petTick);
   }
