@@ -379,7 +379,7 @@
   vhRead(); addEventListener('resize', vhRead, {passive: true}); addEventListener('scroll', vhRead, {passive: true}); if (window.visualViewport) { visualViewport.addEventListener('resize', vhRead); visualViewport.addEventListener('scroll', vhRead); }
   const VH = () => vhCache;
   if (MOBILE) pet.classList.add('sm');
-  const PW = MOBILE ? 40 : 52, PH = MOBILE ? 34 : 44, G = 1700, WALK = MOBILE ? 55 : 75;
+  const PW = MOBILE ? 48 : 52, PH = MOBILE ? 41 : 44, G = 1700, WALK = MOBILE ? 55 : 75;
   const LEDGES = '.card, .card .btn, .card .state, .mail, .cat, .stat, .facts li, .demo, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
   const C = {x: 60, y: VH(), vx: 0, vy: 0, ground: null, dir: 1, mode: 'sit', last: performance.now(), wake: performance.now(), tx: null, drag: null, plats: [], pt: 0, sayT: 0, jumpT: 0};
   let mx = -1, my = -1, mt = 0;
@@ -529,7 +529,7 @@
   else {
     // phones: no physics loop. The cat sits on the bottom edge (pinned with CSS bottom), idles with CSS animations,
     // purrs when tapped, strolls now and then, and walks after the laser with one CSS transition per move.
-    pet.classList.add('mob'); let mobX = 12, mobWalkT = 0;
+    pet.classList.add('mob'); let mobX = Math.round(Math.min(90, innerWidth * .18)), mobWalkT = 0;
     const walkTo = (x, speed) => {
       x = Math.max(4, Math.min(innerWidth - PW - 4, x)); const d = Math.abs(x - mobX); if (d < 6) return;
       stopAct(); const dur = d / (speed || 45);
@@ -543,7 +543,7 @@
     setInterval(() => {
       if (document.hidden || laserOn || C.act || pet.classList.contains('walk') || pet.classList.contains('love')) return;
       const r = Math.random(), now = performance.now();
-      if (r < .3) walkTo(8 + Math.random() * Math.min(150, innerWidth * .4));
+      if (r < .3) walkTo(30 + Math.random() * Math.min(170, innerWidth * .45));
       else if (r < .55) anim('lick', 3000, now); else if (r < .8) anim('yarnplay', 4400, now);
       else if (r < .9) anim('stretch', 1700, now); else anim('lookaround', 1900, now);
     }, 7000);
