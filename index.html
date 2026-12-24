@@ -54,9 +54,9 @@
     <div class="demo">
       <div class="file from"><span class="tag" id="d-from">HEIC</span><span id="d-name">tatil.heic</span></div>
       <svg class="loop" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><path d="M28 11v7h-7"/></svg>
-      <div class="file to"><span class="tag" id="d-to">JPG</span><span id="d-out">tatil.jpg</span></div>
+      <div class="file to"><span class="tag" id="d-to">JPG</span><span id="d-out">tatil.jpg</span><span class="ok" data-i="demo_ok">Hazır ✓</span></div>
       <div class="bar"><i id="d-bar"></i></div>
-      <p class="where"><span class="dot"></span><span data-i="demo_where">Cihazda · uçak modunda</span></p>
+      <p class="where"><span class="dot"></span><span data-i="demo_where">Cihazda · internet gerekmez</span></p>
     </div>
   </div>
 </section>
@@ -69,7 +69,7 @@
       <div class="stat"><b class="num" data-to="0" data-from="9">0</b><span data-i="st_server">sunucuya yüklenen dosya</span></div>
       <div class="stat"><b class="num" data-to="0" data-from="5">0</b><span data-i="st_ads">reklam</span></div>
       <div class="stat"><b class="num" data-to="0" data-from="3">0</b><span data-i="st_acc">hesap, e-posta, giriş</span></div>
-      <div class="stat hot"><b class="num" id="fmt-count" data-to="40">40</b><span data-i="st_fmt">dosya biçimi</span></div>
+      <div class="stat hot"><b class="num" id="fmt-count" data-to="45">45</b><span data-i="st_fmt">dosya biçimi</span></div>
     </div>
     <div class="flow">
       <div class="node phone-n">
@@ -140,8 +140,9 @@
 <section class="formats band" id="formats">
   <div class="wrap">
     <h2 data-i="fm_title">Hangi dosya olursa olsun.</h2>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <ul class="chips" id="chips"></ul>
+    <div class="cats" id="cats"></div>
+    <button type="button" class="more" id="all-btn" aria-expanded="false" aria-controls="all-list" data-i="fm_more">Tüm biçimleri göster</button>
+    <div class="all" id="all-list" hidden></div>
     <p class="note" data-i="fm_note">Video başka video biçimine, RAR, PDF şifresi ve eski Office biçimleri (DOC, XLS, PPT) telefonda yapılamaz; bunlar ileride masaüstü uygulamasıyla gelecek.</p>
   </div>
 </section>
