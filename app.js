@@ -460,19 +460,19 @@
   function doSomething(now, cx) {
     const r = Math.random();
     const g = C.ground && C.ground.el ? C.ground : {left: 10, right: innerWidth - 10};
-    if (r < .22) {                                  // wander somewhere on this ledge
+    if (r < .15) {                                  // wander somewhere on this ledge
       const lo = Math.max(4, g.left + 2), hi = Math.min(innerWidth - PW - 4, g.right - PW - 2);
       if (hi - lo > 40) { C.tx = lo + Math.random() * (hi - lo); C.wander = true; }
       C.nextAct = now + 4000 + Math.random() * 4000;
-    } else if (r < .27) {                           // now and then, hop to another ledge close by
+    } else if (r < .2) {                            // now and then, hop to another ledge close by
       const opts = C.plats.filter(p => p.el && p.el !== (C.ground && C.ground.el) && Math.abs(p.top - C.y) > 24 && p.top > C.y - 120 && p.top < C.y + 160 &&
         p.right - p.left > PW + 10 && Math.min(Math.abs(p.left - cx), Math.abs(p.right - cx), (cx > p.left && cx < p.right) ? 0 : 1e9) < 320);
       if (opts.length) { const p = opts[Math.floor(Math.random() * opts.length)]; const tx = Math.max(p.left + 4, Math.min(p.right - PW - 4, cx + (Math.random() - .5) * 120 - PW / 2)); C.jumpT = now; jumpTo(p, tx); C.nextAct = now + 5000 + Math.random() * 3000; }
       else C.nextAct = now + 1500;
-    } else if (r < .55) anim('lick', 3000, now);
-    else if (r < .8) anim('yarnplay', 4400, now);
-    else if (r < .86) anim('wash', 2100, now);
-    else if (r < .92) anim('stretch', 1700, now);
+    } else if (r < .55) anim('yarnplay', 4400, now); // a little more often than the rest
+    else if (r < .7) anim('lick', 3000, now);
+    else if (r < .78) anim('wash', 2100, now);
+    else if (r < .87) anim('stretch', 1700, now);
     else if (r < .97) anim('lookaround', 1900, now);
     else C.nextAct = now + 4000; // just sit
   }
@@ -507,7 +507,7 @@
               if (up) { C.jumpT = now; jumpTo(up, Math.max(up.left + 4, Math.min(up.right - PW - 4, mx - PW / 2))); } else if (now - C.jumpT > 1600 && Math.abs(mx - cx) < 120) { C.jumpT = now; C.vy = -Math.sqrt(2 * G * Math.min(520, C.y - my)); C.vx = (mx - cx) * 1.2; C.ground = null; setMode('air'); say(lang === 'tr' ? 'hap!' : 'got it!', 700); }
             }
           } else if (C.mode === 'walk') setMode('sit');
-          if (C.mode === 'sit' && !C.act && idle > 28000 && now > C.nextAct - 500) { setMode('sleep'); say('z z z', 2600); }
+          if (C.mode === 'sit' && !C.act && idle > 60000 && now > C.nextAct - 500) { setMode('sleep'); say('z z z', 2600); }
           if (C.mode === 'sit' && !C.act && !laserOn && !pet.classList.contains('dizzy') && now > C.nextAct && now - Math.max(mt, C.wake) > 5000) doSomething(now, cx);
         }
       } else {
@@ -562,9 +562,9 @@
     setInterval(() => {
       if (document.hidden || laserOn || C.act || pet.classList.contains('walk') || pet.classList.contains('love')) return;
       const r = Math.random(), now = performance.now();
-      if (r < .3) walkTo(30 + Math.random() * Math.min(170, innerWidth * .45));
-      else if (r < .55) anim('lick', 3000, now); else if (r < .8) anim('yarnplay', 4400, now);
-      else if (r < .9) anim('stretch', 1700, now); else anim('lookaround', 1900, now);
+      if (r < .2) walkTo(30 + Math.random() * Math.min(170, innerWidth * .45));
+      else if (r < .55) anim('yarnplay', 4400, now); else if (r < .72) anim('lick', 3000, now);
+      else if (r < .86) anim('stretch', 1700, now); else anim('lookaround', 1900, now);
     }, 7000);
   }
   var mobChase = () => {};
