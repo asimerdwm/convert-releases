@@ -383,7 +383,7 @@
   function hopHere() { if (C.ground !== undefined && C.mode !== 'air' && !C.drag) { C.vy = -420; C.vx = 0; C.ground = null; setMode('air'); } }
   function petVisit(el) { const r = el.getBoundingClientRect(); C.tx = r.right + 4; C.visit = performance.now(); C.wake = performance.now(); say('♥', 2200); }
   addEventListener('pointermove', e => {
-    if (C.drag) { C.drag.vx = (e.clientX - C.drag.lx) * 30; C.drag.vy = (e.clientY - C.drag.ly) * 30; C.drag.lx = e.clientX; C.drag.ly = e.clientY; C.x = e.clientX - PW / 2; C.y = e.clientY + PH / 2; return; }
+    if (C.drag) { C.drag.vx = (e.clientX - C.drag.lx) * 30; C.drag.vy = (e.clientY - C.drag.ly) * 30; C.drag.lx = e.clientX; C.drag.ly = e.clientY; C.x = Math.max(0, Math.min(innerWidth - PW, e.clientX - PW / 2)); C.y = Math.max(PH + 4, Math.min(innerHeight, e.clientY + PH / 2)); return; }
     if (e.pointerType !== 'mouse' && !laserOn) return;
     mx = e.clientX; my = e.clientY; mt = performance.now();
     if (laserOn) laser.style.transform = `translate(${mx}px,${my}px)`;
@@ -486,9 +486,12 @@
           if (land) { C.y = land.top; C.vy = 0; C.vx = 0; C.ground = land; setMode('sit'); C.wake = now; }
         }
         if (C.y < 70 && C.vy < 0) C.vy = Math.abs(C.vy) * .2;
+        // never fall out of the window: the bottom edge is always a floor
+        if (C.y >= innerHeight && C.vy >= 0) { C.y = innerHeight; C.vy = 0; C.vx = 0; C.ground = {top: innerHeight, left: -1e4, right: 1e4, el: null}; setMode('sit'); C.wake = now; }
       }
     }
     if (Math.abs(C.vx) > 20 && !C.ground) C.dir = C.vx > 0 ? 1 : -1;
+    if (!isFinite(C.x) || !isFinite(C.y) || C.y > innerHeight + 5 || C.x < -PW || C.x > innerWidth) { C.x = Math.max(0, Math.min(innerWidth - PW, isFinite(C.x) ? C.x : 60)); C.y = innerHeight; C.vx = C.vy = 0; C.ground = {top: innerHeight, left: -1e4, right: 1e4, el: null}; setMode('sit'); }
     pet.classList.toggle('flip', C.dir < 0);
     pet.style.transform = `translate3d(${C.x.toFixed(1)}px,${(C.y - PH + 2).toFixed(1)}px,0)`;
     requestAnimationFrame(petTick);
