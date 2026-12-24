@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert. indirme sayfası</title>
+<meta name="claude:search" content="A download and landing page for Convert., a free file converter app that works on the phone without uploading files. It has a blue animated hero with a phone showing a live conversion, a scrolling feature tour with app screenshots, a filterable list of supported file formats and honest download cards for Android, iOS and desktop. Turkish and English with a language switch.">
+<meta name="description" content="Convert.: PDF, Word, görsel ve daha fazlasını telefonunda dönüştür. Dosyaların sunucuya gitmez. Reklam yok, hesap yok.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Convert.">
+    <img src="img/icon-192.png" alt="" width="32" height="32">
+    <span>Convert<b>.</b></span>
+  </a>
+  <nav class="links">
+    <a href="#features" data-i="nav_features">Özellikler</a>
+    <a href="#privacy" data-i="nav_privacy">Gizlilik</a>
+    <a href="#formats" data-i="nav_formats">Biçimler</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Dil / Language">
+    <button type="button" id="lang-tr" data-lang="tr" aria-pressed="true">TR</button>
+    <button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="btn small" href="#download" data-i="nav_get">İndir</a>
+</header>
+
+<main>
+<section class="hero band" id="hero">
+  <div class="hero-text">
+    <h1 data-i="hero_title">Dönüştür.<br>Telefonunda.<br>Kimseye göndermeden.</h1>
+    <p class="lead" data-i="hero_lead">PDF, Word, fotoğraf, ses ve daha fazlası. Dosyaların telefonundan hiç çıkmaz, internet de gerekmez. Ücretsiz, reklamsız, hesapsız.</p>
+    <div class="cta">
+      <a class="btn light" href="#download" data-i="hero_cta">Uygulamayı al</a>
+      <a class="btn ghost" href="#privacy" data-i="hero_cta2">Neden güvenli?</a>
+    </div>
+    <ul class="pills">
+      <li data-i="pill_ads">Reklam yok</li>
+      <li data-i="pill_acc">Hesap yok</li>
+      <li data-i="pill_off">İnternetsiz çalışır</li>
+    </ul>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="glow"></div>
+    <div class="phone tilt">
+      <img src="img/home.webp" alt="" width="540" height="1171">
+    </div>
+    <div class="demo">
+      <div class="file from"><span class="tag" id="d-from">HEIC</span><span id="d-name">tatil.heic</span></div>
+      <svg class="loop" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><path d="M28 11v7h-7"/></svg>
+      <div class="file to"><span class="tag" id="d-to">JPG</span><span id="d-out">tatil.jpg</span></div>
+      <div class="bar"><i id="d-bar"></i></div>
+      <p class="where"><span class="dot"></span><span data-i="demo_where">Cihazda · uçak modunda</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="promise band" id="privacy">
+  <div class="wrap">
+    <h2 data-i="pr_title">Dosyaların seninle kalır. Bu kadar.</h2>
+    <p class="sub" data-i="pr_sub">Çoğu "ücretsiz" dönüştürücü dosyanı bir sunucuya yükler, e-posta ister ya da reklam gösterir. Convert. her işi telefonunun içinde yapar.</p>
+    <div class="stats">
+      <div class="stat"><b class="num" data-to="0" data-from="9">0</b><span data-i="st_server">sunucuya yüklenen dosya</span></div>
+      <div class="stat"><b class="num" data-to="0" data-from="5">0</b><span data-i="st_ads">reklam</span></div>
+      <div class="stat"><b class="num" data-to="0" data-from="3">0</b><span data-i="st_acc">hesap, e-posta, giriş</span></div>
+      <div class="stat hot"><b class="num" id="fmt-count" data-to="40">40</b><span data-i="st_fmt">dosya biçimi</span></div>
+    </div>
+    <div class="flow">
+      <div class="node phone-n">
+        <svg viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M21 9h6"/></svg>
+        <span data-i="fl_phone">Telefonun</span>
+      </div>
+      <div class="lane"><i class="packet"></i><i class="packet p2"></i></div>
+      <div class="node cloud">
+        <svg viewBox="0 0 48 48"><path d="M14 36h21a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0 0 18z"/><path class="x" d="M8 8l32 32"/></svg>
+        <span data-i="fl_cloud">Sunucu yok</span>
+      </div>
+    </div>
+    <ul class="facts">
+      <li data-i="f1">Analitik, izleme ve çerez yok. Bu sayfada da yok.</li>
+      <li data-i="f2">Depolama, konum, mikrofon ya da rehber izni istemez.</li>
+      <li data-i="f3">Kamera yalnızca belge taramak içindir.</li>
+      <li data-i="f4">Dosyalar sadece senin seçtiğin klasöre kaydedilir.</li>
+      <li data-i="f5">İstersen parmak izi, yüz ya da PIN ile kilitle.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tour band" id="features">
+  <div class="wrap tour-grid">
+    <div class="tour-steps">
+      <h2 data-i="tour_title">Gündelik dosya işlerin, tek uygulamada.</h2>
+      <article class="step" data-shot="home">
+        <h3 data-i="s1_t">Birçok dosyayı birden dönüştür</h3>
+        <p data-i="s1_p">Sunum PDF'ye, rapor Word'e, tablo CSV'ye. Biri hata verse de diğerleri devam eder.</p>
+        <img class="mshot" src="img/home.webp" alt="" loading="lazy" width="540" height="1171">
+      </article>
+      <article class="step" data-shot="scan">
+        <h3 data-i="s2_t">Kamerayla belge tara</h3>
+        <p data-i="s2_p">Kenarlar düzelir, gölgeler silinir, temiz bir PDF çıkar. Yazıyı da cihazda okur (Türkçe ve İngilizce).</p>
+        <img class="mshot" src="img/scan.webp" alt="" loading="lazy" width="540" height="1171">
+      </article>
+      <article class="step" data-shot="sign">
+        <h3 data-i="s3_t">PDF imzala, form doldur</h3>
+        <p data-i="s3_p">İmzanı parmağınla at, tarih ve işaret ekle, formu doldur.</p>
+        <img class="mshot" src="img/sign.webp" alt="" loading="lazy" width="540" height="1171">
+      </article>
+      <article class="step" data-shot="draw">
+        <h3 data-i="s4_t">Sayfaya yaz ve çiz</h3>
+        <p data-i="s4_p">Not al, altını çiz, işaretle. Geri al tek dokunuş.</p>
+        <img class="mshot" src="img/draw.webp" alt="" loading="lazy" width="540" height="1171">
+      </article>
+      <article class="step" data-shot="tools">
+        <h3 data-i="s5_t">Tüm araçlar tek yerde</h3>
+        <p data-i="s5_p">Birleştir, böl, küçült, döndür, filigran ekle. Ara, bul, kullan.</p>
+        <img class="mshot" src="img/tools.webp" alt="" loading="lazy" width="540" height="1171">
+      </article>
+      <article class="step" data-shot="theme">
+        <h3 data-i="s6_t">Senin tarzın</h3>
+        <p data-i="s6_p">Açık, koyu ya da sistemle aynı. Türkçe ve İngilizce.</p>
+        <img class="mshot" src="img/theme.webp" alt="" loading="lazy" width="540" height="1171">
+      </article>
+      <p class="note" data-i="tour_note">Ekran görüntülerindeki belgeler örnektir.</p>
+    </div>
+    <div class="tour-phone" aria-hidden="true">
+      <div class="phone">
+        <img class="shot on" id="shot-a" src="img/home.webp" alt="" width="540" height="1171">
+        <img class="shot" id="shot-b" src="img/scan.webp" alt="" width="540" height="1171">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="formats band" id="formats">
+  <div class="wrap">
+    <h2 data-i="fm_title">Hangi dosya olursa olsun.</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <ul class="chips" id="chips"></ul>
+    <p class="note" data-i="fm_note">Video başka video biçimine, RAR, PDF şifresi ve eski Office biçimleri (DOC, XLS, PPT) telefonda yapılamaz; bunlar ileride masaüstü uygulamasıyla gelecek.</p>
+  </div>
+</section>
+
+<section class="how band">
+  <div class="wrap">
+    <h2 data-i="how_title">Üç dokunuş.</h2>
+    <div class="steps3">
+      <div class="s3"><svg viewBox="0 0 48 48"><path d="M12 6h16l10 10v26H12z"/><path d="M28 6v10h10"/></svg><h3 data-i="h1_t">Dosyayı seç</h3><p data-i="h1_p">Ya da başka bir uygulamadan Paylaş → Convert.</p></div>
+      <div class="s3"><svg viewBox="0 0 48 48"><path d="M36 14a14 14 0 1 0 2 12"/><path d="M38 6v9h-9"/></svg><h3 data-i="h2_t">Biçimi seç</h3><p data-i="h2_p">Convert. uygun olanları önüne getirir.</p></div>
+      <div class="s3"><svg viewBox="0 0 48 48"><path d="M6 14h14l4 5h18v21H6z"/><path d="M18 30l5 5 9-10"/></svg><h3 data-i="h3_t">Kaydet</h3><p data-i="h3_p">Senin klasörüne. Sunucu yok, bekleme yok.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="download band" id="download">
+  <div class="wrap">
+    <h2 data-i="dl_title">Convert.'ı al.</h2>
+    <p class="sub" data-i="dl_sub">Şu an Google Play'de kapalı testte. Herkese açık sürüm testten sonra geliyor.</p>
+    <div class="cards">
+      <div class="card">
+        <svg viewBox="0 0 48 48"><path d="M10 20h28v16a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/><path d="M14 18a10 8 0 0 1 20 0"/><path d="M17 10l-3-4M31 10l3-4"/></svg>
+        <h3>Android</h3>
+        <p class="state test" data-i="dl_android_s">Kapalı test</p>
+        <p data-i="dl_android_p">Test etmek istersen bize yaz; seni test listesine ekleyip katılma bağlantısını gönderelim.</p>
+        <a class="btn" id="play-btn" href="mailto:convertapp.support@gmail.com?subject=Convert.%20test" data-i="dl_android_b">Teste katıl</a>
+        <p class="mail">convertapp.support@gmail.com</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 48 48"><path d="M31 8c-3 0-6 2-6 6 3 0 6-3 6-6z"/><path d="M24 16c-3-2-10-2-12 5s2 19 7 19c2 0 3-1 5-1s3 1 5 1c4 0 7-7 7-9-3-1-5-4-5-7s2-5 4-6c-2-3-6-4-11-2z"/></svg>
+        <h3>iPhone</h3>
+        <p class="state" data-i="dl_soon">Yakında</p>
+        <p data-i="dl_ios_p">iOS sürümü Android'den sonra geliyor.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3"/><path d="M18 40h12M24 33v7"/></svg>
+        <h3 data-i="dl_desk_t">Masaüstü</h3>
+        <p class="state" data-i="dl_soon2">Yakında</p>
+        <p data-i="dl_desk_p">Telefonun yapamadığı ağır işler için Windows uygulaması. Çıkınca GitHub'dan indirilecek.</p>
+        <a class="btn ghost-dark" href="https://github.com/asimerdwm/convert-releases/releases" data-i="dl_desk_b">Sürümler sayfası</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq band">
+  <div class="wrap narrow">
+    <h2 data-i="faq_title">Sık sorulanlar</h2>
+    <details><summary data-i="q1">Gerçekten ücretsiz mi?</summary><p data-i="a1">Evet. Abonelik yok, dosya sayısı sınırı yok, reklam yok.</p></details>
+    <details><summary data-i="q2">Dosyalarım nereye gidiyor?</summary><p data-i="a2">Hiçbir yere. Dönüştürme telefonunda yapılır; dosyaların bize ya da başka bir sunucuya gitmez.</p></details>
+    <details><summary data-i="q3">İnternet gerekiyor mu?</summary><p data-i="a3">Hayır. Uçak modunda da çalışır.</p></details>
+    <details><summary data-i="q4">Büyük dosyalar?</summary><p data-i="a4">Telefon belleği sınırlı olduğu için 150 MB'tan büyük dosyalar bir mesajla reddedilir. Karmaşık sayfa düzenleri dönüştürmede biraz kayabilir.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot band">
+  <div class="wrap foot-grid">
+    <a class="brand" href="#top"><img src="img/icon-192.png" alt="" width="28" height="28"><span>Convert<b>.</b></span></a>
+    <p data-i="foot_line">Bu sayfa da çerez, analitik ya da dış bağlantı yüklemez.</p>
+    <nav>
+      <a href="https://asimerdwm.github.io/convert-releases/privacy/" data-i="foot_privacy">Gizlilik politikası</a>
+      <a href="mailto:convertapp.support@gmail.com" data-i="foot_contact">İletişim</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
