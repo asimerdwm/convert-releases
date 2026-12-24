@@ -375,3 +375,14 @@ body.laser{touch-action:none}
 #pet.sm:not(.walk):not(.love):not(.yarnplay):not(.crouch) .tail{animation:none}
 #pet.mob{top:auto;bottom:calc(4px + env(safe-area-inset-bottom,0px));transition-property:transform;transition-timing-function:linear;cursor:pointer}
 #pet.mob .bub{white-space:nowrap}
+/* sleeping: lie down in a loaf, legs tucked, head down on the paws, tail wrapped round, slow breathing */
+#pet .legs,#pet .body,#pet .tail{transition:transform .5s ease}
+#pet .legs rect{transform-box:fill-box;transform-origin:50% 0;transition:transform .5s ease}
+#pet.sleep .legs rect{transform:scaleY(.12)}
+#pet.sleep .body{transform:translateY(5px) scale(1.04,.86);transform-box:fill-box;transform-origin:50% 100%}
+#pet.sleep .head{transform:translate(-1px,9px) rotate(14deg)}
+#pet.sleep .tail{animation:none;transform:translate(2px,9px) rotate(-78deg)}
+#pet.sleep .kitty{animation:breathe 3.2s ease-in-out infinite;transform-origin:24px 40px}
+#pet.sleep.flip .kitty{animation:breathef 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1,1.04)}}
+@keyframes breathef{0%,100%{transform:scaleX(-1)}50%{transform:scale(-1,1.04)}}
