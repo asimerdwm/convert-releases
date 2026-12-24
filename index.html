@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Convert. indirme sayfası</title>
-<meta name="claude:search" content="A download and landing page for Convert., a free file converter app that works on the phone without uploading files. It has a blue animated hero with a phone showing a live conversion, a scrolling feature tour with app screenshots, a filterable list of supported file formats and honest download cards for Android, iOS and desktop. Turkish and English with a language switch.">
+<meta name="claude:search" content="A download and landing page for Convert., a free file converter app that works on the phone without uploading files. It has a calm white hero with a phone and a live conversion card, a step-by-step walkthrough of the app screens, a scrolling feature tour, file format groups and honest download cards for Android, iOS and desktop. Turkish and English with a language switch.">
 <meta name="description" content="Convert.: PDF, Word, görsel ve daha fazlasını telefonunda dönüştür. Dosyaların sunucuya gitmez. Reklam yok, hesap yok.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1d4ed8">
@@ -19,6 +19,7 @@
     <span>Convert<b>.</b></span>
   </a>
   <nav class="links">
+    <a href="#how" data-i="nav_how">Nasıl çalışır</a>
     <a href="#features" data-i="nav_features">Özellikler</a>
     <a href="#privacy" data-i="nav_privacy">Gizlilik</a>
     <a href="#formats" data-i="nav_formats">Biçimler</a>
@@ -36,7 +37,7 @@
     <h1 data-i="hero_title">Dönüştür.<br>Telefonunda.<br>Kimseye göndermeden.</h1>
     <p class="lead" data-i="hero_lead">PDF, Word, fotoğraf, ses ve daha fazlası. Dosyaların telefonundan hiç çıkmaz, internet de gerekmez. Ücretsiz, reklamsız, hesapsız.</p>
     <div class="cta">
-      <a class="btn light" href="#download" data-i="hero_cta">Uygulamayı al</a>
+      <a class="btn" href="#download" data-i="hero_cta">Uygulamayı al</a>
       <a class="btn ghost" href="#privacy" data-i="hero_cta2">Neden güvenli?</a>
     </div>
     <ul class="pills">
@@ -54,14 +55,14 @@
     <div class="demo">
       <div class="file from"><span class="tag" id="d-from">HEIC</span><span id="d-name">tatil.heic</span></div>
       <svg class="loop" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><path d="M28 11v7h-7"/></svg>
-      <div class="file to"><span class="tag" id="d-to">JPG</span><span id="d-out">tatil.jpg</span><span class="ok" data-i="demo_ok">Hazır ✓</span></div>
-      <div class="bar"><i id="d-bar"></i></div>
-      <p class="where"><span class="dot"></span><span data-i="demo_where">Cihazda · internet gerekmez</span></p>
+      <div class="file to"><span class="tag" id="d-to">JPG</span><span id="d-out">tatil.jpg</span></div>
+      <div class="barrow"><div class="bar"><i id="d-bar"></i></div><b id="d-pct">100%</b></div>
+      <p class="where"><span class="dot"></span><span data-i="demo_where">Cihazda · internet gerekmez</span><span class="ok" data-i="demo_ok">Hazır ✓</span></p>
     </div>
   </div>
 </section>
 
-<section class="promise band" id="privacy">
+<section class="promise band alt" id="privacy">
   <div class="wrap">
     <h2 data-i="pr_title">Dosyaların seninle kalır. Bu kadar.</h2>
     <p class="sub" data-i="pr_sub">Çoğu "ücretsiz" dönüştürücü dosyanı bir sunucuya yükler, e-posta ister ya da reklam gösterir. Convert. her işi telefonunun içinde yapar.</p>
@@ -69,7 +70,7 @@
       <div class="stat"><b class="num" data-to="0" data-from="9">0</b><span data-i="st_server">sunucuya yüklenen dosya</span></div>
       <div class="stat"><b class="num" data-to="0" data-from="5">0</b><span data-i="st_ads">reklam</span></div>
       <div class="stat"><b class="num" data-to="0" data-from="3">0</b><span data-i="st_acc">hesap, e-posta, giriş</span></div>
-      <div class="stat hot"><b class="num" id="fmt-count" data-to="45">45</b><span data-i="st_fmt">dosya biçimi</span></div>
+      <div class="stat hot"><b class="num" id="fmt-count" data-to="50">50</b><span data-i="st_fmt">dosya biçimi</span></div>
     </div>
     <div class="flow">
       <div class="node phone-n">
@@ -92,47 +93,200 @@
   </div>
 </section>
 
-<section class="tour band" id="features">
-  <div class="wrap tour-grid">
-    <div class="tour-steps">
+<section class="how band" id="how">
+  <div class="wrap">
+    <h2 data-i="how_title">Nasıl çalışır?</h2>
+    <p class="sub" data-i="how_sub">Uygulamanın gerçek ekranları: bir PDF'yi Word'e çeviriyoruz.</p>
+    <div class="show">
+      <div class="panel">
+        <ol class="steps5">
+          <li><button type="button" id="st-1" data-step="1"><b data-i="w1_t">Dosya seç</b><span data-i="w1_p">Dönüştür sekmesinde "Dosya seç"e dokun.</span><i class="prog"><i></i></i></button></li>
+          <li><button type="button" id="st-2" data-step="2"><b data-i="w2_t">Telefonundan bul</b><span data-i="w2_p">Telefonun kendi dosya seçicisi açılır.</span><i class="prog"><i></i></i></button></li>
+          <li><button type="button" id="st-3" data-step="3"><b data-i="w3_t">Dosya eklendi</b><span data-i="w3_p">Convert. uygun biçimi önerir.</span><i class="prog"><i></i></i></button></li>
+          <li><button type="button" id="st-4" data-step="4"><b data-i="w4_t">Biçimi seç</b><span data-i="w4_p">"hedef" düğmesine dokun.</span><i class="prog"><i></i></i></button></li>
+          <li><button type="button" id="st-5" data-step="5"><b data-i="w5_t">Dönüştür ve kaydet</b><span data-i="w5_p">İş telefonunda yapılır.</span><i class="prog"><i></i></i></button></li>
+        </ol>
+        <p class="note" data-i="w_note">Ekranlar uygulamadan birebir çizildi; dosya adları ve boyutlar örnektir.</p>
+      </div>
+      <div class="show-phone">
+        <div class="phone"><div class="screen">
+<style>@property --cvp{syntax:'<integer>';inherits:false;initial-value:62}
+.app{position:absolute;inset:0;overflow:hidden;border-radius:33px;background:#0b0d12;color:#f2f4f8;container-type:size;font-family:inherit;line-height:1.3;-webkit-font-smoothing:antialiased;user-select:none;text-align:left}
+.app *{box-sizing:border-box;margin:0;padding:0}
+.app .defs{position:absolute;width:0;height:0;overflow:hidden}
+.app svg{width:5cqw;height:5cqw;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app b{font-weight:600}
+.app small{font-size:3.6cqw;color:#9aa3b2;display:block}
+.app .scr{position:absolute;inset:0;opacity:0;transform:scale(.97);transition:opacity .45s,transform .45s;background:#0b0d12;overflow:hidden}
+.app .scr.on{opacity:1;transform:none}
+.app .sb{position:absolute;top:0;left:0;right:0;height:11.1cqw;display:flex;align-items:center;justify-content:space-between;padding:1.7cqw 6.7cqw 0 8.3cqw;font-size:4.2cqw;font-weight:600;z-index:6}
+.app .sb .r{display:flex;align-items:center;gap:1.9cqw}
+.app .sb .pl{width:4.2cqw;height:4.2cqw}
+.app .bat{background:#f2f4f8;color:#0b0d12;border-radius:1.9cqw;font-size:2.8cqw;font-weight:700;padding:0.3cqw 1.4cqw;line-height:1.3}
+.app .hi{position:absolute;bottom:1.7cqw;left:50%;width:33.3cqw;height:1.1cqw;margin-left:-16.7cqw;border-radius:0.6cqw;background:#9aa3b2;opacity:.6;z-index:9}
+.app .bd{position:absolute;top:11.1cqw;left:4.4cqw;right:4.4cqw;bottom:0}
+.app .lt{font-size:9.4cqw;font-weight:700;letter-spacing:-0.2cqw;line-height:1.2;margin-top:10.6cqw}
+.app .lt i{font-style:normal;color:#4c8dff}
+.app .sub{font-size:4.7cqw;color:#9aa3b2;margin-top:0.6cqw}
+.app .a{color:#4c8dff;font-weight:600;display:flex;align-items:center;gap:0.6cqw}
+.app .a svg{width:3.9cqw;height:3.9cqw}
+.app .card{background:#14171f;border-radius:3.9cqw;padding:4.4cqw;border:0.4cqw solid transparent;display:flex;flex-direction:column;gap:3.3cqw}
+.app .dz{margin-top:5.6cqw;flex-direction:row;align-items:center;gap:4.4cqw}
+.app .dz b{font-size:5.6cqw;display:block}
+.app .dz small{font-size:4.2cqw}
+.app .ic{width:13.3cqw;height:13.3cqw;border-radius:2.8cqw;background:#15233f;color:#4c8dff;display:flex;align-items:center;justify-content:center;flex:none}
+.app .ic svg{width:6.1cqw;height:6.1cqw}
+.app .grp{margin-top:4.4cqw;background:#14171f;border-radius:3.9cqw;overflow:hidden}
+.app .row{position:relative;display:flex;align-items:center;gap:3.3cqw;padding:2.8cqw 4.4cqw;min-height:13.3cqw}
+.app .row+.row::before{content:"";position:absolute;left:16.7cqw;right:0;top:0;height:1px;background:#2a2f3a}
+.app .t{width:8.9cqw;height:8.9cqw;border-radius:2.2cqw;background:#15233f;color:#4c8dff;display:flex;align-items:center;justify-content:center;flex:none}
+.app .tx{flex:1;min-width:0}
+.app .row .tx b{display:block;font-size:4.7cqw;font-weight:400}
+.app .fl small{margin-top:0.3cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .cv{width:4.4cqw;height:4.4cqw;color:#848d9c}
+.app .lnk{display:flex;align-items:center;justify-content:center;gap:1.7cqw;margin-top:4.4cqw;font-size:3.6cqw;font-weight:600;color:#4c8dff}
+.app .lnk svg{width:3.9cqw;height:3.9cqw}
+.app .tru{display:flex;align-items:center;gap:1.7cqw;margin-top:2.8cqw;padding:0 1.1cqw;font-size:3.6cqw;color:#9aa3b2}
+.app .tru svg{width:3.9cqw;height:3.9cqw}
+.app .sr{display:flex;justify-content:space-between;align-items:center;margin-top:6.1cqw;padding-left:4.4cqw;font-size:3.6cqw;color:#9aa3b2}
+.app .fl{margin-top:1.1cqw}
+.app .pdf{background:#e5484d33;color:#f3adaf}.app .doc{background:#3e63dd33;color:#a8b9f0}.app .img{background:#2e8bc033;color:#a1cbe3}
+.app .xls{background:#30a46c33;color:#a2d6bd}.app .ppt{background:#e8741a33;color:#f5c098}.app .dat{background:#0e749033;color:#93c0cd}.app .htm{background:#c9911a33;color:#e8cf98}
+.app .bg{width:11.1cqw;height:11.1cqw;border-radius:3.1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;font-size:2.2cqw;font-weight:800;letter-spacing:0.1cqw;line-height:1.1}
+.app .bg svg{width:4.4cqw;height:4.4cqw;margin-bottom:0.3cqw}
+.app .bg.s{width:10cqw;height:10cqw;border-radius:2.8cqw;font-size:1.9cqw}
+.app .bg.s svg{width:3.9cqw;height:3.9cqw}
+.app .fh{display:flex;align-items:center;gap:3.3cqw}
+.app .nm{flex:1;min-width:0}
+.app .nm b{display:block;font-size:4.7cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app .nm small{margin-top:0.6cqw}
+.app .rm{color:#848d9c;display:flex}
+.app .rl{height:1px;background:#2a2f3a;margin:0 -4.4cqw 0 14.4cqw}
+.app .ct{display:flex;flex-wrap:wrap;align-items:center;gap:2.2cqw}
+.app .chip{position:relative;display:flex;align-items:center;gap:1.7cqw;min-height:11.1cqw;padding:1.1cqw 3.3cqw;border-radius:2.8cqw;background:#15233f;font-size:3.6cqw;color:#9aa3b2}
+.app .chip b{font-size:4.7cqw;color:#4c8dff}
+.app .chip svg{width:4.4cqw;height:4.4cqw;color:#4c8dff}
+.app .dim{opacity:.55}.app .dim2{opacity:.45}
+.app .ib{width:11.1cqw;height:11.1cqw;border-radius:2.8cqw;background:#1c2029;display:flex;align-items:center;justify-content:center}
+.app .mh{flex:1 0 100%;display:flex;justify-content:flex-end;align-items:center;gap:1.1cqw;font-size:3.3cqw;font-weight:500;color:#848d9c}
+.app .mh svg{width:3.3cqw;height:3.3cqw}
+.app .lh{display:flex;justify-content:space-between;align-items:center;margin:7.8cqw 0 2.8cqw;font-size:3.6cqw;color:#9aa3b2;min-height:5.6cqw}
+.app .lh .a{font-size:4.2cqw}
+.app .add{margin-top:3.3cqw;min-height:14.4cqw;border-radius:3.9cqw;background:#14171f;display:flex;align-items:center;justify-content:center;gap:2.2cqw;color:#4c8dff;font-size:4.7cqw}
+.app .ab{position:absolute;left:0;right:0;bottom:18.9cqw;background:#14171f;border-top:1px solid #2a2f3a;padding:3.3cqw 4.4cqw;display:flex;gap:2.2cqw;z-index:3}
+.app .btn{position:relative;flex:1;min-width:0;height:13.9cqw;border-radius:3.9cqw;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;gap:2.2cqw;font-size:4.7cqw;font-weight:600;white-space:nowrap}
+.app .btn svg{width:5.3cqw;height:5.3cqw}
+.app .btn.sec{background:#1c2029;color:#f2f4f8;font-weight:500}
+.app .btn.dst{background:#3a1512;color:#ff6b62}
+.app .btn.sm{height:10cqw;border-radius:2.8cqw;font-size:4.2cqw;gap:1.7cqw}
+.app .btn.sm svg{width:4.4cqw;height:4.4cqw}
+.app .tb{position:absolute;left:0;right:0;bottom:0;height:18.9cqw;background:#14171f;border-top:1px solid #2a2f3a;display:flex;padding:1.9cqw 0.6cqw 0;z-index:3}
+.app .tb>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:0.8cqw;font-size:3.3cqw;color:#9aa3b2;white-space:nowrap}
+.app .tb svg{width:6.7cqw;height:6.7cqw;stroke-width:1.6}
+.app .tb .act{color:#4c8dff;font-weight:600}
+.app .pg{display:flex;align-items:center;gap:3.3cqw}
+.app .ring{position:relative;flex:none;width:12.2cqw;height:12.2cqw;display:flex;align-items:center;justify-content:center;font-size:3.3cqw;font-weight:800;letter-spacing:-0.1cqw;border-radius:50%;border:0.8cqw solid #1c2029}
+.app .ring i{position:absolute;inset:-0.8cqw;border-radius:50%;border:0.8cqw solid transparent;border-top-color:#4c8dff;border-right-color:#4c8dff;animation:cvspin .9s linear infinite}
+.app .pc{--cvp:62;counter-reset:cvp var(--cvp);font-variant-numeric:tabular-nums}
+.app .pc::after{content:counter(cvp)}
+.app .pm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2.2cqw}
+.app .plb{display:flex;align-items:center;gap:1.7cqw;font-size:3.6cqw;color:#9aa3b2}
+.app .plb svg{width:3.6cqw;height:3.6cqw}
+.app .trk{height:1.7cqw;border-radius:2.5cqw;background:#1c2029;overflow:hidden}
+.app .fil{height:100%;border-radius:2.5cqw;background:#4c8dff;transform-origin:left;transform:scaleX(.62)}
+.app .busy .fil{animation:cvfill 3.2s cubic-bezier(.2,.7,.3,1) forwards}
+.app .busy .pc{animation:cvnum 3.2s cubic-bezier(.2,.7,.3,1) forwards}
+.app .cx{display:flex;align-items:center;gap:1.1cqw;height:8.9cqw;padding:0 3.3cqw;border-radius:4.4cqw;background:#3a1512;color:#ff6b62;font-size:3.6cqw;font-weight:600}
+.app .cx svg{width:3.9cqw;height:3.9cqw}
+.app .okc{border-color:#34c759}
+.app .res{display:flex;flex-wrap:wrap;align-items:center;gap:3.3cqw;padding:3.3cqw;border-radius:2.8cqw;background:#10291a}
+.app .ok{width:8.3cqw;height:8.3cqw;border-radius:50%;background:#34c759;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;animation:cvpop .5s cubic-bezier(.3,1.6,.5,1) both}
+.app .ok svg{width:5cqw;height:5cqw;stroke-width:2.6}
+.app .res b{display:block;font-size:4.2cqw}
+.app .res small{color:#34c759}
+.app .bs{flex:1 0 100%;display:flex;gap:2.2cqw}
+.app .scr:not(.busy) .b,.app .scr.busy .d{display:none}
+.app .pk{position:absolute;top:11.1cqw;left:0;right:0;bottom:0;background:#111318;color:#e2e2e9}
+.app .pkt{display:flex;align-items:center;gap:5.6cqw;height:15.6cqw;padding:0 4.4cqw}
+.app .pkt b{flex:1;font-size:6.1cqw;font-weight:400}
+.app .pkt svg{width:6.1cqw;height:6.1cqw}
+.app .pkc{display:flex;gap:2.2cqw;padding:1.1cqw 4.4cqw 2.2cqw}
+.app .pkc>span{display:flex;align-items:center;gap:1.7cqw;height:8.9cqw;padding:0 3.3cqw;border:1px solid #8e9099;border-radius:2.2cqw;font-size:3.9cqw;font-weight:500;color:#c4c6d0}
+.app .pkc svg{width:4.4cqw;height:4.4cqw}
+.app .pkh{padding:4.4cqw 4.4cqw 1.1cqw;font-size:3.9cqw;font-weight:500;color:#c4c6d0}
+.app .pr{position:relative;display:flex;align-items:center;gap:4.4cqw;height:18.3cqw;padding:0 4.4cqw}
+.app .pr .tx b{display:block;font-size:4.4cqw;font-weight:400;color:#e2e2e9}
+.app .pr small{font-size:3.6cqw;color:#c4c6d0;margin-top:0.6cqw}
+.app .pt{width:11.1cqw;height:11.1cqw;border-radius:2.2cqw;display:flex;align-items:center;justify-content:center;flex:none}
+.app .pt svg{width:6.1cqw;height:6.1cqw}
+.app .hl{background:#aac7ff24}
+.app .scrim{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:7}
+.app .sh{position:absolute;left:0;right:0;bottom:0;top:26.1cqw;z-index:8;background:#0b0d12;border-radius:5.6cqw 5.6cqw 0 0;box-shadow:0 -1px 0 #2a2f3a;padding:0 5.6cqw;overflow:hidden}
+.app .gr{width:10cqw;height:1.4cqw;border-radius:0.8cqw;background:#848d9c;opacity:.45;margin:3.1cqw auto 2.8cqw}
+.app .sht{font-size:4.7cqw;font-weight:600;text-align:center}
+.app .sst{font-size:3.6cqw;color:#9aa3b2;text-align:center;margin-top:0.6cqw}
+.app .sf{margin-top:4.4cqw;height:12.2cqw;border-radius:2.8cqw;background:#1c2029;border:1px solid #2a2f3a;display:flex;align-items:center;gap:2.2cqw;padding:0 4.4cqw;color:#848d9c;font-size:4.7cqw}
+.app .shd{height:11.1cqw;display:flex;align-items:center;gap:2.2cqw;font-size:4.7cqw;font-weight:600;margin-top:1.1cqw}
+.app .shd i,.app .cp i{font-style:normal;font-weight:400;font-size:4.2cqw;color:#9aa3b2}
+.app .fg{background:#14171f;border-radius:3.9cqw;overflow:hidden}
+.app .fr{position:relative;display:flex;align-items:center;gap:3.3cqw;height:15.6cqw;padding:0 4.4cqw}
+.app .fr+.fr::before{content:"";position:absolute;left:17.8cqw;right:0;top:0;height:1px;background:#2a2f3a}
+.app .fr .tx{font-size:4.7cqw}
+.app .fr .ck{width:5.6cqw;height:5.6cqw;color:#4c8dff;stroke-width:2.6;opacity:0}
+.app .fr.sel .tx{color:#4c8dff}.app .fr.sel .ck{opacity:1}
+.app .chs{display:flex;flex-wrap:wrap;gap:3.3cqw 2.2cqw;margin:3.9cqw 0 1.1cqw}
+.app .cp{flex:none;display:flex;align-items:center;gap:1.7cqw;height:9.4cqw;padding:0 3.9cqw;border-radius:4.7cqw;border:0.4cqw solid #2a2f3a;background:#14171f;font-size:4.2cqw;font-weight:600}
+.app .cp svg{width:4.2cqw;height:4.2cqw}
+.app .cp i{font-size:3.6cqw}
+.app .cp.sel{background:#2563eb;border-color:#2563eb;color:#fff}.app .cp.sel i{color:#fff}
+.app .tg{position:relative}
+.app .tap{position:absolute;left:50%;top:50%;width:9.4cqw;height:9.4cqw;margin:-4.7cqw 0 0 -4.7cqw;border-radius:50%;background:rgba(255,255,255,.3);box-shadow:0 0 0 1.7cqw rgba(255,255,255,.12);pointer-events:none;animation:cvtap 1.6s ease-out infinite;z-index:2}
+.app .pr .tap,.app .fr .tap{left:36%}
+@keyframes cvspin{to{transform:rotate(360deg)}}
+@keyframes cvfill{from{transform:scaleX(.04)}to{transform:scaleX(.92)}}
+@keyframes cvnum{from{--cvp:4}to{--cvp:92}}
+@keyframes cvpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes cvtap{0%{transform:scale(.6);opacity:0}30%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+@media (prefers-reduced-motion:reduce){.app .scr{transform:none;transition:opacity .45s}.app .ring i,.app .fil,.app .pc,.app .ok{animation:none!important}.app .tap{animation:none;opacity:.8;transform:none}}
+</style>
+<div class="app" aria-hidden="true"><svg class="defs" aria-hidden="true"><symbol id="c-pl" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol><symbol id="c-up" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 15v4h14v-4"/></symbol><symbol id="c-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="c-dev" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="10" rx="1.5"/><path d="M5 19h7"/><rect x="17" y="8" width="5" height="11" rx="1"/></symbol><symbol id="c-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="c-cr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="c-cd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="c-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="c-sl" viewBox="0 0 24 24"><path d="M4 8h10M18 8h2M4 16h4M12 16h8"/><circle cx="16" cy="8" r="2"/><circle cx="10" cy="16" r="2"/></symbol><symbol id="c-ed" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol><symbol id="c-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol><symbol id="c-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="c-zap" viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></symbol><symbol id="c-fold" viewBox="0 0 24 24"><path d="M3 6.5h6l2 2h10V19H3z"/></symbol><symbol id="c-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol><symbol id="c-conv" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></symbol><symbol id="c-tool" viewBox="0 0 24 24"><path d="M14.5 3.5a5 5 0 0 0-5 6.6L3.6 16a2.1 2.1 0 0 0 3 3l5.9-5.9a5 5 0 0 0 6.6-6.6l-3 3-2.7-.6-.6-2.7z"/></symbol><symbol id="c-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="c-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/><circle cx="12" cy="12" r="6.5"/></symbol><symbol id="c-srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></symbol><symbol id="c-ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol><symbol id="c-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol><symbol id="c-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="c-img" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 5"/><circle cx="15.5" cy="9.5" r="1.5"/></symbol><symbol id="c-grid" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 10h16M4 14.5h16M10 5v14"/></symbol><symbol id="c-mon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="c-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></symbol><symbol id="c-arch" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol><symbol id="c-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="c-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol><symbol id="c-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol><symbol id="c-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="c-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></symbol></svg><div class="scr" data-s="1"><div class="sb">9:41<span class="r"><svg class=pl><use href="#c-pl"/></svg><span class="bat">100</span></span></div><div class="bd"><div class="lt">Convert<i>.</i></div><div class="sub"><span data-en="Free forever · no ads · no account" data-tr="Ücretsiz · reklamsız · hesapsız">Free forever · no ads · no account</span></div><div class="card dz"><span class="ic"><svg><use href="#c-up"/></svg></span><div><b><span data-en="Choose files" data-tr="Dosya seçin">Choose files</span></b><small><span data-en="As many as you like" data-tr="İstediğiniz kadar">As many as you like</span></small></div></div><div class="grp"><div class="row"><span class="t"><svg><use href="#c-cam"/></svg></span><div class="tx"><b><span data-en="Scan a document" data-tr="Belge tara">Scan a document</span></b><small><span data-en="Camera to PDF — edges straightened, shadows removed" data-tr="Kameradan PDF’e">Camera to PDF — edges straightened, shadows removed</span></small></div><svg class=cv><use href="#c-cr"/></svg></div></div><div class="lnk"><svg><use href="#c-dev"/></svg><span data-en="Connect a computer" data-tr="Bilgisayar bağla">Connect a computer</span></div><div class="tru"><svg><use href="#c-lock"/></svg><span data-en="100% Local &amp; Offline" data-tr="%100 Yerel ve Çevrimdışı">100% Local &amp; Offline</span></div><div class="sr"><b><span data-en="What you can convert" data-tr="Neleri dönüştürebilirsiniz">What you can convert</span></b><span class="a"><span data-en="All formats" data-tr="Tüm formatlar">All formats</span><svg><use href="#c-cr"/></svg></span></div><div class="grp fl"><div class="row"><span class="t pdf"><svg><use href="#c-file"/></svg></span><div class="tx"><b><span data-en="Documents" data-tr="Belgeler">Documents</span></b><small>PDF · DOCX · DOC · ODT · RTF · TXT · +5</small></div><svg class=cv><use href="#c-cr"/></svg></div><div class="row"><span class="t xls"><svg><use href="#c-grid"/></svg></span><div class="tx"><b><span data-en="Spreadsheets" data-tr="Tablolar">Spreadsheets</span></b><small>XLSX · CSV · XLS · ODS · TSV</small></div><svg class=cv><use href="#c-cr"/></svg></div><div class="row"><span class="t ppt"><svg><use href="#c-mon"/></svg></span><div class="tx"><b><span data-en="Presentations" data-tr="Sunumlar">Presentations</span></b><small>PPTX · PPT · ODP</small></div><svg class=cv><use href="#c-cr"/></svg></div><div class="row"><span class="t dat"><svg><use href="#c-code"/></svg></span><div class="tx"><b><span data-en="Data" data-tr="Veri">Data</span></b><small>JSON · XML · YAML</small></div><svg class=cv><use href="#c-cr"/></svg></div></div></div><div class="ab"><span class="btn tg"><svg><use href="#c-fold"/></svg><span data-en="Choose files" data-tr="Dosya seçin">Choose files</span><i class="tap"></i></span><span class="btn sec"><svg><use href="#c-cloud"/></svg>Google Drive</span></div><div class="tb"><div class="act"><svg><use href="#c-conv"/></svg><span data-en="Convert" data-tr="Dönüştür">Convert</span></div><div><svg><use href="#c-tool"/></svg><span data-en="Tools" data-tr="Araçlar">Tools</span></div><div><svg><use href="#c-clk"/></svg><span data-en="History" data-tr="Geçmiş">History</span></div><div><svg><use href="#c-dev"/></svg><span data-en="Devices" data-tr="Cihazlar">Devices</span></div><div><svg><use href="#c-set"/></svg><span data-en="Settings" data-tr="Ayarlar">Settings</span></div></div><div class="hi"></div></div><div class="scr" data-s="2"><div class="sb">9:41<span class="r"><svg class=pl><use href="#c-pl"/></svg><span class="bat">100</span></span></div><div class="pk"><div class="pkt"><svg><use href="#c-menu"/></svg><b><span data-en="Recent" data-tr="Son kullanılanlar">Recent</span></b><svg><use href="#c-srch"/></svg><svg><use href="#c-dots"/></svg></div><div class="pkc"><span><svg><use href="#c-img"/></svg><span data-en="Images" data-tr="Görseller">Images</span></span><span><svg><use href="#c-doc"/></svg><span data-en="Documents" data-tr="Belgeler">Documents</span></span><span><span data-en="Videos" data-tr="Videolar">Videos</span></span></div><div class="pkh"><span data-en="Today" data-tr="Bugün">Today</span></div><div class="pr"><span class="pt img"><svg><use href="#c-img"/></svg></span><div class="tx"><b><span data-en="holiday.heic" data-tr="tatil.heic">holiday.heic</span></b><small>2.4 MB · 09:12</small></div></div><div class="pr hl tg"><span class="pt pdf"><svg><use href="#c-file"/></svg></span><div class="tx"><b><span data-en="report.pdf" data-tr="rapor.pdf">report.pdf</span></b><small>120 KB · 08:47</small></div><i class="tap"></i></div><div class="pr"><span class="pt ppt"><svg><use href="#c-mon"/></svg></span><div class="tx"><b><span data-en="slides.pptx" data-tr="sunum.pptx">slides.pptx</span></b><small>13 MB · 08:30</small></div></div><div class="pr"><span class="pt xls"><svg><use href="#c-grid"/></svg></span><div class="tx"><b><span data-en="budget.xlsx" data-tr="butce.xlsx">budget.xlsx</span></b><small>16 KB · 07:55</small></div></div><div class="pr"><span class="pt doc"><svg><use href="#c-doc"/></svg></span><div class="tx"><b><span data-en="notes.docx" data-tr="notlar.docx">notes.docx</span></b><small>34 KB · 07:20</small></div></div></div><div class="hi"></div></div><div class="scr" data-s="3"><div class="sb">9:41<span class="r"><svg class=pl><use href="#c-pl"/></svg><span class="bat">100</span></span></div><div class="bd"><div class="lt">Convert<i>.</i></div><div class="sub"><span data-en="Free forever · no ads · no account" data-tr="Ücretsiz · reklamsız · hesapsız">Free forever · no ads · no account</span></div><div class="lh"><span><span data-en="1 file" data-tr="1 dosya">1 file</span></span><span class="a"><span data-en="Clear all" data-tr="Tümünü temizle">Clear all</span></span></div><div class="card"><div class="fh"><span class="bg pdf"><svg><use href="#c-file"/></svg>PDF</span><div class="nm"><b><span data-en="report.pdf" data-tr="rapor.pdf">report.pdf</span></b><small>120 KB</small></div><span class="rm"><svg><use href="#c-x"/></svg></span></div><div class="rl"></div><div class="ct"><span class="chip tg"><span data-en="to" data-tr="hedef">to</span><b>Word</b>.docx<svg><use href="#c-cd"/></svg><i class="tap"></i></span><span class="ib"><svg><use href="#c-sl"/></svg></span><span class="ib"><svg><use href="#c-ed"/></svg></span><span class="mh"><svg><use href="#c-cpu"/></svg><span data-en="On device" data-tr="Cihazda">On device</span></span></div></div><div class="add"><svg><use href="#c-plus"/></svg><span data-en="Add more files" data-tr="Daha fazla dosya ekle">Add more files</span></div></div><div class="ab"><span class="btn"><svg><use href="#c-zap"/></svg><span data-en="Convert 1 file" data-tr="1 dosyayı dönüştür">Convert 1 file</span></span></div><div class="tb"><div class="act"><svg><use href="#c-conv"/></svg><span data-en="Convert" data-tr="Dönüştür">Convert</span></div><div><svg><use href="#c-tool"/></svg><span data-en="Tools" data-tr="Araçlar">Tools</span></div><div><svg><use href="#c-clk"/></svg><span data-en="History" data-tr="Geçmiş">History</span></div><div><svg><use href="#c-dev"/></svg><span data-en="Devices" data-tr="Cihazlar">Devices</span></div><div><svg><use href="#c-set"/></svg><span data-en="Settings" data-tr="Ayarlar">Settings</span></div></div><div class="hi"></div></div><div class="scr" data-s="4"><div class="sb">9:41<span class="r"><svg class=pl><use href="#c-pl"/></svg><span class="bat">100</span></span></div><div class="bd"><div class="lt">Convert<i>.</i></div><div class="sub"><span data-en="Free forever · no ads · no account" data-tr="Ücretsiz · reklamsız · hesapsız">Free forever · no ads · no account</span></div></div><div class="scrim"></div><div class="sh"><div class="gr"></div><div class="sht"><span data-en="Convert to" data-tr="Dönüştür">Convert to</span></div><div class="sst"><span data-en="For PDF files" data-tr="PDF dosyaları için">For PDF files</span></div><div class="sf"><svg><use href="#c-srch"/></svg>PDF, JPG, MP4…</div><div class="shd"><span data-en="Suggested" data-tr="Önerilen">Suggested</span></div><div class="fg"><div class="fr sel tg"><span class="bg doc s"><svg><use href="#c-doc"/></svg>DOCX</span><span class="tx">Word</span><svg class=ck><use href="#c-ck"/></svg><i class="tap"></i></div><div class="fr"><span class="bg img s"><svg><use href="#c-img"/></svg>JPG</span><span class="tx">JPG</span><svg class=ck><use href="#c-ck"/></svg></div><div class="fr"><span class="bg img s"><svg><use href="#c-img"/></svg>PNG</span><span class="tx">PNG</span><svg class=ck><use href="#c-ck"/></svg></div><div class="fr"><span class="bg doc s"><svg><use href="#c-doc"/></svg>TXT</span><span class="tx"><span data-en="Plain text" data-tr="Düz metin">Plain text</span></span><svg class=ck><use href="#c-ck"/></svg></div></div><div class="chs"><span class="cp sel"><span data-en="All" data-tr="Tümü">All</span><i>12</i></span><span class="cp"><svg><use href="#c-doc"/></svg><span data-en="Documents" data-tr="Belgeler">Documents</span><i>8</i></span><span class="cp"><svg><use href="#c-img"/></svg><span data-en="Images" data-tr="Görseller">Images</span><i>2</i></span><span class="cp"><svg><use href="#c-arch"/></svg><span data-en="Archives" data-tr="Arşivler">Archives</span><i>2</i></span></div><div class="shd"><span data-en="Documents" data-tr="Belgeler">Documents</span><i>8</i></div><div class="fg"><div class="fr sel"><span class="bg doc s"><svg><use href="#c-doc"/></svg>DOCX</span><span class="tx">Word</span><svg class=ck><use href="#c-ck"/></svg></div><div class="fr"><span class="bg doc s"><svg><use href="#c-doc"/></svg>TXT</span><span class="tx"><span data-en="Plain text" data-tr="Düz metin">Plain text</span></span><svg class=ck><use href="#c-ck"/></svg></div><div class="fr"><span class="bg htm s"><svg><use href="#c-code"/></svg>HTML</span><span class="tx">HTML</span><svg class=ck><use href="#c-ck"/></svg></div></div></div><div class="hi"></div></div><div class="scr" data-s="5"><div class="sb">9:41<span class="r"><svg class=pl><use href="#c-pl"/></svg><span class="bat">100</span></span></div><div class="bd"><div class="lt">Convert<i>.</i></div><div class="sub"><span data-en="Free forever · no ads · no account" data-tr="Ücretsiz · reklamsız · hesapsız">Free forever · no ads · no account</span></div><div class="b"><div class="lh"><span><span data-en="1 file" data-tr="1 dosya">1 file</span></span></div><div class="card"><div class="fh"><span class="bg pdf"><svg><use href="#c-file"/></svg>PDF</span><div class="nm"><b><span data-en="report.pdf" data-tr="rapor.pdf">report.pdf</span></b><small>120 KB</small></div></div><div class="rl"></div><div class="ct"><span class="chip dim"><span data-en="to" data-tr="hedef">to</span><b>Word</b>.docx<svg><use href="#c-cd"/></svg></span><span class="ib dim2"><svg><use href="#c-sl"/></svg></span></div><div class="pg"><span class="ring"><i></i><span class="pc"></span></span><div class="pm"><div class="plb"><svg><use href="#c-cpu"/></svg><span data-en="Converting…" data-tr="Dönüştürülüyor…">Converting…</span></div><div class="trk"><div class="fil"></div></div></div><span class="cx"><svg><use href="#c-x"/></svg><span data-en="Cancel" data-tr="İptal">Cancel</span></span></div></div></div><div class="d"><div class="lh"><span><span data-en="1 file" data-tr="1 dosya">1 file</span> · <span data-en="1 converted" data-tr="1 dönüştürüldü">1 converted</span></span><span class="a"><span data-en="Clear all" data-tr="Tümünü temizle">Clear all</span></span></div><div class="card okc"><div class="fh"><span class="bg pdf"><svg><use href="#c-file"/></svg>PDF</span><div class="nm"><b><span data-en="report.pdf" data-tr="rapor.pdf">report.pdf</span></b><small>120 KB</small></div><span class="rm"><svg><use href="#c-x"/></svg></span></div><div class="rl"></div><div class="ct"><span class="chip"><span data-en="to" data-tr="hedef">to</span><b>Word</b>.docx<svg><use href="#c-cd"/></svg></span><span class="ib"><svg><use href="#c-sl"/></svg></span></div><div class="res"><span class="ok"><svg><use href="#c-ck"/></svg></span><div class="tx"><b><span data-en="report.docx" data-tr="rapor.docx">report.docx</span></b><small>48 KB · 1.4s</small></div><div class="bs"><span class="btn sm sec"><svg><use href="#c-eye"/></svg><span data-en="Preview" data-tr="Önizle">Preview</span></span><span class="btn sm"><svg><use href="#c-dl"/></svg><span data-en="Save" data-tr="Kaydet">Save</span></span></div></div></div></div><div class="add"><svg><use href="#c-plus"/></svg><span data-en="Add more files" data-tr="Daha fazla dosya ekle">Add more files</span></div></div><div class="ab b"><span class="btn dst"><svg><use href="#c-xc"/></svg><span data-en="Cancel all (1)" data-tr="Tümünü iptal et (1)">Cancel all (1)</span></span></div><div class="tb"><div class="act"><svg><use href="#c-conv"/></svg><span data-en="Convert" data-tr="Dönüştür">Convert</span></div><div><svg><use href="#c-tool"/></svg><span data-en="Tools" data-tr="Araçlar">Tools</span></div><div><svg><use href="#c-clk"/></svg><span data-en="History" data-tr="Geçmiş">History</span></div><div><svg><use href="#c-dev"/></svg><span data-en="Devices" data-tr="Cihazlar">Devices</span></div><div><svg><use href="#c-set"/></svg><span data-en="Settings" data-tr="Ayarlar">Settings</span></div></div><div class="hi"></div></div></div>
+
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="feats band alt" id="features">
+  <div class="wrap fstage" id="fstage">
+    <div class="fleft">
       <h2 data-i="tour_title">Gündelik dosya işlerin, tek uygulamada.</h2>
-      <article class="step" data-shot="home">
-        <h3 data-i="s1_t">Birçok dosyayı birden dönüştür</h3>
-        <p data-i="s1_p">Sunum PDF'ye, rapor Word'e, tablo CSV'ye. Biri hata verse de diğerleri devam eder.</p>
-        <img class="mshot" src="img/home.webp" alt="" loading="lazy" width="540" height="1171">
-      </article>
-      <article class="step" data-shot="scan">
-        <h3 data-i="s2_t">Kamerayla belge tara</h3>
-        <p data-i="s2_p">Kenarlar düzelir, gölgeler silinir, temiz bir PDF çıkar. Yazıyı da cihazda okur (Türkçe ve İngilizce).</p>
-        <img class="mshot" src="img/scan.webp" alt="" loading="lazy" width="540" height="1171">
-      </article>
-      <article class="step" data-shot="sign">
-        <h3 data-i="s3_t">PDF imzala, form doldur</h3>
-        <p data-i="s3_p">İmzanı parmağınla at, tarih ve işaret ekle, formu doldur.</p>
-        <img class="mshot" src="img/sign.webp" alt="" loading="lazy" width="540" height="1171">
-      </article>
-      <article class="step" data-shot="draw">
-        <h3 data-i="s4_t">Sayfaya yaz ve çiz</h3>
-        <p data-i="s4_p">Not al, altını çiz, işaretle. Geri al tek dokunuş.</p>
-        <img class="mshot" src="img/draw.webp" alt="" loading="lazy" width="540" height="1171">
-      </article>
-      <article class="step" data-shot="tools">
-        <h3 data-i="s5_t">Tüm araçlar tek yerde</h3>
-        <p data-i="s5_p">Birleştir, böl, küçült, döndür, filigran ekle. Ara, bul, kullan.</p>
-        <img class="mshot" src="img/tools.webp" alt="" loading="lazy" width="540" height="1171">
-      </article>
-      <article class="step" data-shot="theme">
-        <h3 data-i="s6_t">Senin tarzın</h3>
-        <p data-i="s6_p">Açık, koyu ya da sistemle aynı. Türkçe ve İngilizce.</p>
-        <img class="mshot" src="img/theme.webp" alt="" loading="lazy" width="540" height="1171">
-      </article>
+      <div class="ftexts" aria-live="polite">
+        <div class="ft" data-k="0"><h3 data-i="s1_t"></h3><p data-i="s1_p"></p></div>
+        <div class="ft" data-k="1"><h3 data-i="s2_t"></h3><p data-i="s2_p"></p></div>
+        <div class="ft" data-k="2"><h3 data-i="s3_t"></h3><p data-i="s3_p"></p></div>
+        <div class="ft" data-k="3"><h3 data-i="s4_t"></h3><p data-i="s4_p"></p></div>
+        <div class="ft" data-k="4"><h3 data-i="s5_t"></h3><p data-i="s5_p"></p></div>
+        <div class="ft" data-k="5"><h3 data-i="s6_t"></h3><p data-i="s6_p"></p></div>
+      </div>
+      <div class="fctl">
+        <button type="button" class="fa" id="f-prev" aria-label="Önceki">&#8592;</button>
+        <div class="fdots" id="fdots"></div>
+        <button type="button" class="fa" id="f-next" aria-label="Sonraki">&#8594;</button>
+      </div>
       <p class="note" data-i="tour_note">Ekran görüntülerindeki belgeler örnektir.</p>
     </div>
-    <div class="tour-phone" aria-hidden="true">
-      <div class="phone">
-        <img class="shot on" id="shot-a" src="img/home.webp" alt="" width="540" height="1171">
-        <img class="shot" id="shot-b" src="img/scan.webp" alt="" width="540" height="1171">
-      </div>
+    <div class="fright">
+      <div class="phone" id="fphone"><div class="screen fscreen">
+          <div class="ftrack" id="ftrack">
+            <img src="img/home.webp" alt="" width="540" height="1171">
+            <img src="img/scan.webp" alt="" width="540" height="1171" loading="lazy">
+            <img src="img/sign.webp" alt="" width="540" height="1171" loading="lazy">
+            <img src="img/draw.webp" alt="" width="540" height="1171" loading="lazy">
+            <img src="img/tools.webp" alt="" width="540" height="1171" loading="lazy">
+            <img src="img/theme.webp" alt="" width="540" height="1171" loading="lazy">
+          </div>
+      </div></div>
     </div>
   </div>
 </section>
@@ -140,25 +294,13 @@
 <section class="formats band" id="formats">
   <div class="wrap">
     <h2 data-i="fm_title">Hangi dosya olursa olsun.</h2>
-    <div class="cats" id="cats"></div>
-    <button type="button" class="more" id="all-btn" aria-expanded="false" aria-controls="all-list" data-i="fm_more">Tüm biçimleri göster</button>
-    <div class="all" id="all-list" hidden></div>
+    <div class="cats" id="cats" aria-live="polite"></div>
+    <button type="button" class="more" id="all-btn" aria-expanded="false" aria-controls="cats">50 biçimin hepsini göster</button>
     <p class="note" data-i="fm_note">Video başka video biçimine, RAR, PDF şifresi ve eski Office biçimleri (DOC, XLS, PPT) telefonda yapılamaz; bunlar ileride masaüstü uygulamasıyla gelecek.</p>
   </div>
 </section>
 
-<section class="how band">
-  <div class="wrap">
-    <h2 data-i="how_title">Üç dokunuş.</h2>
-    <div class="steps3">
-      <div class="s3"><svg viewBox="0 0 48 48"><path d="M12 6h16l10 10v26H12z"/><path d="M28 6v10h10"/></svg><h3 data-i="h1_t">Dosyayı seç</h3><p data-i="h1_p">Ya da başka bir uygulamadan Paylaş → Convert.</p></div>
-      <div class="s3"><svg viewBox="0 0 48 48"><path d="M36 14a14 14 0 1 0 2 12"/><path d="M38 6v9h-9"/></svg><h3 data-i="h2_t">Biçimi seç</h3><p data-i="h2_p">Convert. uygun olanları önüne getirir.</p></div>
-      <div class="s3"><svg viewBox="0 0 48 48"><path d="M6 14h14l4 5h18v21H6z"/><path d="M18 30l5 5 9-10"/></svg><h3 data-i="h3_t">Kaydet</h3><p data-i="h3_p">Senin klasörüne. Sunucu yok, bekleme yok.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="download band" id="download">
+<section class="download band alt" id="download">
   <div class="wrap">
     <h2 data-i="dl_title">Convert.'ı al.</h2>
     <p class="sub" data-i="dl_sub">Şu an Google Play'de kapalı testte. Herkese açık sürüm testten sonra geliyor.</p>
@@ -170,6 +312,7 @@
         <p data-i="dl_android_p">Test etmek istersen bize yaz; seni test listesine ekleyip katılma bağlantısını gönderelim.</p>
         <a class="btn" id="play-btn" href="mailto:convertapp.support@gmail.com?subject=Convert.%20test" data-i="dl_android_b">Teste katıl</a>
         <p class="mail">convertapp.support@gmail.com</p>
+        <p class="egg" id="egg" aria-live="polite"></p>
       </div>
       <div class="card">
         <svg viewBox="0 0 48 48"><path d="M31 8c-3 0-6 2-6 6 3 0 6-3 6-6z"/><path d="M24 16c-3-2-10-2-12 5s2 19 7 19c2 0 3-1 5-1s3 1 5 1c4 0 7-7 7-9-3-1-5-4-5-7s2-5 4-6c-2-3-6-4-11-2z"/></svg>
@@ -182,7 +325,7 @@
         <h3 data-i="dl_desk_t">Masaüstü</h3>
         <p class="state" data-i="dl_soon2">Yakında</p>
         <p data-i="dl_desk_p">Telefonun yapamadığı ağır işler için Windows uygulaması. Çıkınca GitHub'dan indirilecek.</p>
-        <a class="btn ghost-dark" href="https://github.com/asimerdwm/convert-releases/releases" data-i="dl_desk_b">Sürümler sayfası</a>
+        <a class="btn ghost" href="https://github.com/asimerdwm/convert-releases/releases" data-i="dl_desk_b">Sürümler sayfası</a>
       </div>
     </div>
   </div>
@@ -210,6 +353,21 @@
   </div>
 </footer>
 
+<div id="laser" aria-hidden="true" hidden></div>
+<div id="pet" aria-hidden="true">
+  <span class="bub" id="pet-bub"></span>
+  <svg viewBox="0 0 48 40" class="kitty">
+    <path class="tail" d="M10 25C4 22 2 15 5 9"/>
+    <g class="legs"><rect class="l1" x="13" y="30" width="3.4" height="8" rx="1.7"/><rect class="l2" x="18" y="30" width="3.4" height="8" rx="1.7"/><rect class="l1" x="26" y="30" width="3.4" height="8" rx="1.7"/><rect class="l2 fr" x="31" y="30" width="3.4" height="8" rx="1.7"/></g>
+    <ellipse class="body" cx="23" cy="26" rx="14" ry="8.5"/>
+    <g class="head"><path class="ear" d="M29.5 12.5L31 3.5l5.5 6z"/><path class="ear" d="M37.5 9.5l5-6 1 9z"/><path class="inner" d="M31.6 9.6l.7-3.6 2.2 2.6z"/><path class="inner" d="M39.6 8.4l2-2.4.4 3.6z"/>
+      <circle class="face" cx="36.5" cy="17" r="8.6"/><rect class="collar" x="28.5" y="22.5" width="9" height="2.6" rx="1.3"/>
+      <g class="eyes"><ellipse class="eye" cx="39.6" cy="15.6" rx="1.3" ry="1.7"/><ellipse class="eye" cx="34.6" cy="15.6" rx="1.3" ry="1.7"/></g>
+      <path class="shut" d="M33.2 16q1.4 1.2 2.8 0M38.2 16q1.4 1.2 2.8 0"/><path class="happy" d="M33.2 16.6q1.4-1.6 2.8 0M38.2 16.6q1.4-1.6 2.8 0"/>
+      <path class="nose" d="M36.4 18.6l1.4 0-.7 .9z"/><path class="tongue" d="M37.4 20.2q.8 1.6 1.6 0z"/></g>
+    <ellipse class="paw" cx="38.6" cy="22.4" rx="2.4" ry="2"/>
+  </svg>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

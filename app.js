@@ -3,6 +3,15 @@
   const T = {
     tr: {
       title: 'Convert. · Dosyalarını telefonunda dönüştür',
+      mail_copied: 'Adres kopyalandı. E-posta uygulaman açılmadıysa', mail_gmail: 'Gmail ile yaz.', egg_line: 'Beklerken kediyle oynamak ister misin?', egg_play: 'Lazeri aç', egg_on: 'Lazer açık: fareyi gezdir, kedi kovalasın.', egg_stop: 'Kapat',
+      nav_how: 'Nasıl çalışır', how_title: 'Nasıl çalışır?', how_sub: "Uygulamanın gerçek ekranları: bir PDF'yi Word'e çeviriyoruz.", t_convert: 'Dönüştür', t_scan: 'Tara', t_sign: 'İmzala', t_draw: 'Yaz ve çiz', t_tools: 'Araçlar', t_theme: 'Tema',
+      w_title: 'Adım adım dönüştür.', w_sub: "Uygulamanın gerçek ekranları; bir PDF'yi Word'e çeviriyoruz.",
+      w1_t: 'Dosya seç', w1_p: 'Dönüştür sekmesinde "Dosya seç"e dokun. Bir dosyayı başka bir uygulamadan Paylaş → Convert. ile de gönderebilirsin.',
+      w2_t: 'Telefonundan bul', w2_p: 'Telefonun kendi dosya seçicisi açılır. Convert. yalnızca senin seçtiğin dosyayı görür.',
+      w3_t: 'Dosya eklendi', w3_p: 'Convert. uygun biçimi kendisi önerir: PDF için Word. İstersen daha fazla dosya ekle.',
+      w4_t: 'Biçimi seç', w4_p: '"hedef" düğmesine dokun; önerilenlerden ya da tüm listeden seç.',
+      w5_t: 'Dönüştür ve kaydet', w5_p: 'İş telefonunda yapılır, birkaç saniye sürer. Sonra önizle ya da istediğin klasöre kaydet.',
+      w_note: 'Ekranlar uygulamadan birebir çizildi; dosya adları ve boyutlar örnektir.',
       nav_features: 'Özellikler', nav_privacy: 'Gizlilik', nav_formats: 'Biçimler', nav_get: 'İndir',
       hero_title: 'Dönüştür.<br>Telefonunda.<br>Kimseye göndermeden.',
       hero_lead: 'PDF, Word, fotoğraf, ses ve daha fazlası. Dosyaların telefonundan hiç çıkmaz, internet de gerekmez. Ücretsiz, reklamsız, hesapsız.',
@@ -28,8 +37,7 @@
       tour_note: 'Ekran görüntülerindeki belgeler örnektir.',
       fm_title: 'Hangi dosya olursa olsun.',
       fm_note: 'Video başka video biçimine, RAR, PDF şifresi ve eski Office biçimleri (DOC, XLS, PPT) telefonda yapılamaz; bunlar ileride masaüstü uygulamasıyla gelecek.',
-      g_doc: 'Belgeler', g_img: 'Görseller', g_av: 'Ses', g_other: 'Veri ve diğer', more_n: n => `ve ${n} biçim daha`, fm_more: 'Tüm biçimleri göster', fm_less: 'Daha az göster',
-      how_title: 'Üç dokunuş.',
+      g_doc: 'Belgeler', g_img: 'Görseller', g_av: 'Ses ve video', g_more: 'Veri ve diğer', g_data: 'Tablo ve veri', g_arc: 'Arşiv ve çizgi roman', g_text: 'Altyazı ve yazı tipi', g_map: 'Harita', g_3d: '3D model', more_n: n => `ve ${n} biçim daha`, fm_more: '{n} biçimin hepsini göster', fm_less: 'Özete dön',
       h1_t: 'Dosyayı seç', h1_p: 'Ya da başka bir uygulamadan Paylaş → Convert.',
       h2_t: 'Biçimi seç', h2_p: 'Convert. uygun olanları önüne getirir.',
       h3_t: 'Kaydet', h3_p: 'Senin klasörüne. Sunucu yok, bekleme yok.',
@@ -54,6 +62,15 @@
     },
     en: {
       title: 'Convert. · Convert files right on your phone',
+      mail_copied: 'Address copied. If your e-mail app did not open,', mail_gmail: 'write with Gmail.', egg_line: 'Want to play with the cat while you wait?', egg_play: 'Turn on the laser', egg_on: 'Laser on: move your pointer and the cat will chase it.', egg_stop: 'Turn off',
+      nav_how: 'How it works', how_title: 'How it works', how_sub: "The app's real screens: turning a PDF into Word.", t_convert: 'Convert', t_scan: 'Scan', t_sign: 'Sign', t_draw: 'Write and draw', t_tools: 'Tools', t_theme: 'Theme',
+      w_title: 'Convert, step by step.', w_sub: "The app's real screens: turning a PDF into Word.",
+      w1_t: 'Choose files', w1_p: 'On the Convert tab, tap "Choose files". You can also send a file from another app with Share → Convert.',
+      w2_t: 'Find it on your phone', w2_p: "Your phone's own file picker opens. Convert. only sees the file you pick.",
+      w3_t: 'File added', w3_p: 'Convert. suggests a fitting format by itself: Word for a PDF. Add more files if you like.',
+      w4_t: 'Pick the format', w4_p: 'Tap the "to" button and choose from the suggestions or the full list.',
+      w5_t: 'Convert and save', w5_p: 'It runs on your phone and takes a few seconds. Then preview it or save it to the folder you choose.',
+      w_note: 'Screens are drawn from the app one to one; file names and sizes are samples.',
       nav_features: 'Features', nav_privacy: 'Privacy', nav_formats: 'Formats', nav_get: 'Get it',
       hero_title: 'Convert.<br>On your phone.<br>Sent to no one.',
       hero_lead: 'PDF, Word, photos, audio and more. Your files never leave your phone, and no internet is needed. Free, no ads, no account.',
@@ -79,8 +96,7 @@
       tour_note: 'Documents in the screenshots are samples.',
       fm_title: 'Whatever the file.',
       fm_note: "Video to another video format, RAR, PDF passwords and old Office formats (DOC, XLS, PPT) can't run on a phone; they'll come later with the desktop app.",
-      g_doc: 'Documents', g_img: 'Images', g_av: 'Audio', g_other: 'Data and more', more_n: n => `and ${n} more`, fm_more: 'Show all formats', fm_less: 'Show fewer',
-      how_title: 'Three taps.',
+      g_doc: 'Documents', g_img: 'Images', g_av: 'Audio and video', g_more: 'Data and more', g_data: 'Sheets and data', g_arc: 'Archives and comics', g_text: 'Subtitles and fonts', g_map: 'Maps', g_3d: '3D models', more_n: n => `and ${n} more`, fm_more: 'Show all {n} formats', fm_less: 'Back to summary',
       h1_t: 'Pick a file', h1_p: 'Or Share → Convert. from another app.',
       h2_t: 'Pick a format', h2_p: 'Convert. shows you the ones that fit.',
       h3_t: 'Save', h3_p: 'To your folder. No server, no waiting.',
@@ -109,18 +125,24 @@
   const F = [
     ['doc','PDF',''],['doc','DOCX','Word'],['doc','PPTX','PowerPoint'],['doc','EPUB',''],['doc','MD','Markdown'],['doc','HTML',''],
     ['img','JPG',''],['img','PNG',''],['img','WebP',''],['img','HEIC','iPhone'],['img','TIFF',''],['img','GIF',''],['img','BMP',''],['img','SVG',''],
-    ['av','MP3',''],['av','WAV',''],['av','M4A',''],['av','AAC',''],['av','OGG',''],['av','OPUS',''],['av','FLAC',''],
-    ['doc','XLSX','Excel'],['other','ODS',''],['other','CSV',''],['other','JSON',''],['other','XML',''],['other','YAML',''],
-    ['other','GPX','map'],['other','KML','map'],['other','KMZ','map'],['other','GeoJSON','map'],['other','CBZ','comic'],['other','ZIP',''],['other','TAR',''],['other','GZ',''],
-    ['other','SRT','sub'],['other','VTT','sub'],['other','ASS','sub'],['other','TTF','font'],['other','OTF','font'],['other','WOFF','font'],
-    ['other','STL','3D'],['other','OBJ','3D'],['other','PLY','3D'],['other','GLB','3D']
+    ['av','MP3',''],['av','WAV',''],['av','M4A',''],['av','AAC',''],['av','OGG',''],['av','OPUS',''],['av','FLAC',''],['av','MP4','video'],['av','MOV','video'],['av','WebM','video'],['av','MKV','video'],['av','M4V','video'],
+    ['doc','XLSX','Excel'],['data','ODS',''],['data','CSV',''],['data','JSON',''],['data','XML',''],['data','YAML',''],
+    ['map','GPX','map'],['map','KML','map'],['map','KMZ','map'],['map','GeoJSON','map'],['arc','CBZ','comic'],['arc','ZIP',''],['arc','TAR',''],['arc','GZ',''],
+    ['text','SRT','sub'],['text','VTT','sub'],['text','ASS','sub'],['text','TTF','font'],['text','OTF','font'],['text','WOFF','font'],
+    ['3d','STL','3D'],['3d','OBJ','3D'],['3d','PLY','3D'],['3d','GLB','3D']
   ];
-  const G = [
-    {k:'doc', top:['PDF','Word','PowerPoint','Excel'], icon:'<path d="M12 6h16l10 10v26H12z"/><path d="M28 6v10h10M18 26h14M18 33h10"/>'},
-    {k:'img', top:['JPG','PNG','HEIC','WebP'], icon:'<rect x="6" y="9" width="36" height="30" rx="4"/><circle cx="17" cy="19" r="3.5"/><path d="M6 34l11-10 9 8 6-5 10 9"/>'},
-    {k:'av', top:['MP3','WAV','M4A','FLAC'], icon:'<path d="M18 36V12l20-5v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="31" r="5"/>'},
-    {k:'other', top:['CSV','JSON','ZIP','SRT'], icon:'<path d="M8 12c0-3 7-5 16-5s16 2 16 5-7 5-16 5-16-2-16-5z"/><path d="M8 12v24c0 3 7 5 16 5s16-2 16-5V12M8 24c0 3 7 5 16 5s16-2 16-5"/>'}
-  ];
+  const ICON = {
+    'doc': '<path d="M12 6h16l10 10v26H12z"/><path d="M28 6v10h10M18 26h14M18 33h10"/>',
+    'img': '<rect x="6" y="9" width="36" height="30" rx="4"/><circle cx="17" cy="19" r="3.5"/><path d="M6 34l11-10 9 8 6-5 10 9"/>',
+    'av': '<path d="M18 36V12l20-5v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="31" r="5"/>',
+    'data': '<path d="M8 12c0-3 7-5 16-5s16 2 16 5-7 5-16 5-16-2-16-5z"/><path d="M8 12v24c0 3 7 5 16 5s16-2 16-5V12M8 24c0 3 7 5 16 5s16-2 16-5"/>',
+    'arc': '<rect x="8" y="8" width="32" height="34" rx="4"/><path d="M22 8v6h4v6h-4v6h4v4"/>',
+    'text': '<path d="M8 38L18 10h2l10 28M11 30h16"/><path d="M32 22h10M32 30h8"/>',
+    'map': '<path d="M6 12l11-4 14 5 11-4v27l-11 4-14-5-11 4z"/><path d="M17 8v27M31 13v27"/>',
+    '3d': '<path d="M24 5l17 9v20l-17 9-17-9V14z"/><path d="M7 14l17 9 17-9M24 23v20"/>'
+  };
+  const MAIN = [['doc',['PDF','Word','PowerPoint','Excel']],['img',['JPG','PNG','HEIC','WebP']],['av',['MP3','MP4','WAV','MOV']],['more',['CSV','JSON','ZIP','SRT']]];
+  const ALL = ['doc','img','av','data','arc','text','map','3d'];
   const tagColor = {PDF:'#d92d20',HEIC:'#7c3aed',JPG:'#2563eb',PPTX:'#c2410c',DOCX:'#2563eb',XLSX:'#15803d',CSV:'#15803d',MP4:'#0f766e',MP3:'#7c3aed'};
 
   const $ = id => document.getElementById(id);
@@ -133,17 +155,20 @@
   if (!T[lang]) lang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
 
   let open = false;
+  const ic = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k] || ICON.data}</svg>`;
   function renderFormats() {
     const L = T[lang];
-    $('cats').innerHTML = G.map(g => {
-      const n = F.filter(f => f[0] === g.k).length - g.top.length;
-      return `<div class="cat"><svg viewBox="0 0 48 48" aria-hidden="true">${g.icon}</svg><h3>${esc(L['g_' + g.k])}</h3><p class="top">${g.top.map(esc).join(' · ')}</p><p class="rest">${esc(L.more_n(n))}</p></div>`;
-    }).join('');
-    $('all-list').innerHTML = G.map(g =>
-      `<p><b>${esc(L['g_' + g.k])}</b>${F.filter(f => f[0] === g.k).map(f => esc(f[1])).join(', ')}</p>`).join('');
-    $('all-list').hidden = !open;
+    if (!open) {
+      $('cats').innerHTML = MAIN.map(([k, top]) => {
+        const n = (k === 'more' ? F.filter(f => !['doc','img','av'].includes(f[0])).length : F.filter(f => f[0] === k).length) - top.length;
+        return `<div class="cat">${ic(k)}<h3>${esc(L['g_' + k])}</h3><p class="top">${top.map(esc).join(' · ')}</p><p class="rest">${esc(L.more_n(n))}</p></div>`;
+      }).join('');
+    } else {
+      $('cats').innerHTML = ALL.map(k =>
+        `<div class="cat">${ic(k)}<h3>${esc(L['g_' + k])}</h3><ul class="chips">${F.filter(f => f[0] === k).map(f => `<li>${esc(f[1])}</li>`).join('')}</ul></div>`).join('');
+    }
     $('all-btn').setAttribute('aria-expanded', String(open));
-    $('all-btn').textContent = open ? L.fm_less : L.fm_more;
+    $('all-btn').textContent = open ? L.fm_less : L.fm_more.replace('{n}', F.length);
   }
   function setLang(l) {
     lang = l;
@@ -155,26 +180,35 @@
       if (typeof v !== 'string') return;
       if (v.includes('<br>')) el.innerHTML = v; else el.textContent = v;
     });
+    document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset[l] || el.dataset.en; });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
-    renderFormats(); showDemo(false);
+    renderFormats(); showDemo(false); if (typeof fsize === 'function') fsize();
   }
 
   // hero demo: a file card that converts on a loop (content still cycles under reduced motion)
   const demo = document.querySelector('.demo');
+  let pctRaf = 0;
+  const pctText = v => lang === 'tr' ? '%' + v : v + '%';
   function showDemo(animate) {
     const d = T[lang].demo[di % T[lang].demo.length];
     $('d-from').textContent = d[0]; $('d-name').textContent = d[1];
     $('d-to').textContent = d[2]; $('d-out').textContent = d[3];
     $('d-from').style.background = tagColor[d[0]] || '#2563eb';
     $('d-to').style.background = tagColor[d[2]] || '#2563eb';
-    const bar = $('d-bar');
+    const bar = $('d-bar'), pct = $('d-pct');
+    cancelAnimationFrame(pctRaf);
     bar.style.transition = 'none';
-    if (!animate) { bar.style.width = '100%'; demo.classList.remove('run'); demo.classList.add('done'); return; }
-    bar.style.width = '0';
+    if (!animate) { bar.style.width = '100%'; pct.textContent = pctText(100); demo.classList.remove('run'); demo.classList.add('done'); return; }
+    bar.style.width = '0'; pct.textContent = pctText(0);
     demo.classList.remove('done'); demo.classList.add('run');
-    void bar.offsetWidth;
-    bar.style.transition = 'width 1.6s cubic-bezier(.4,0,.2,1)'; bar.style.width = '100%';
-    setTimeout(() => { demo.classList.remove('run'); demo.classList.add('done'); }, 1650);
+    const t0 = performance.now(), D = 1600;
+    const step = now => {
+      const k = Math.min(1, (now - t0) / D), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+      bar.style.width = (e * 100).toFixed(1) + '%'; pct.textContent = pctText(Math.round(e * 100));
+      if (k < 1) pctRaf = requestAnimationFrame(step);
+      else { demo.classList.remove('run'); demo.classList.add('done'); }
+    };
+    pctRaf = requestAnimationFrame(step);
   }
   function cycle() {
     if (!document.hidden) {
@@ -213,24 +247,77 @@
     statObs.observe(document.querySelector('.stats'));
   }
 
-  // feature tour: swap the sticky phone's screenshot as steps pass the middle
-  const a = $('shot-a'), b = $('shot-b');
-  let front = a, cur = 'home';
-  const steps = [...document.querySelectorAll('.step')];
-  const stepObs = new IntersectionObserver(ens => ens.forEach(en => {
-    if (!en.isIntersecting) return;
-    steps.forEach(s => s.classList.toggle('on', s === en.target));
-    const shot = en.target.dataset.shot;
-    if (shot === cur) return;
-    cur = shot;
-    const back = front === a ? b : a;
-    back.src = 'img/' + shot + '.webp';
-    back.classList.add('on'); front.classList.remove('on'); front = back;
-  }), {rootMargin: '-45% 0px -45% 0px'});
-  steps.forEach(s => stepObs.observe(s));
+  // how it works: auto-playing conversion steps beside one phone
+  const scrs = [...document.querySelectorAll('.app .scr')];
+  const items = [...document.querySelectorAll('.steps5 li')];
+  const DUR = [3600, 3200, 3200, 3600, 5200];
+  let hstep = 0, htimer = 0, visible = false, held = 0, busyT = 0;
+  function setStep(n, play) {
+    hstep = n; clearTimeout(htimer); clearTimeout(busyT);
+    items.forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.classList.remove('play'); });
+    scrs.forEach(s => s.classList.toggle('on', +s.dataset.s === n));
+    const s5 = scrs.find(s => s.dataset.s === '5');
+    if (s5) { s5.classList.remove('busy'); if (n === 5) { void s5.offsetWidth; s5.classList.add('busy'); busyT = setTimeout(() => s5.classList.remove('busy'), 3200); } }
+    const li = items[n - 1];
+    if (play && li) {
+      li.style.setProperty('--dur', DUR[n - 1] + 'ms'); void li.offsetWidth; li.classList.add('play');
+      htimer = setTimeout(() => setStep(n % 5 + 1, true), DUR[n - 1]);
+    }
+  }
+  items.forEach((li, i) => li.querySelector('button').addEventListener('click', () => { held = Date.now(); setStep(i + 1, false); }));
+  const howObs = new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (!visible) { clearTimeout(htimer); items.forEach(li => li.classList.remove('play')); }
+    else if (Date.now() - held > 8000) setStep(hstep || 1, true);
+  }, {threshold: .3});
+  howObs.observe($('how'));
+  setStep(1, false);
+  setInterval(() => { if (visible && held && Date.now() - held > 8000) { held = 0; setStep(hstep % 5 + 1, true); } }, 1000);
+
+  // features: one phone whose screens slide sideways on their own; swipe, drag, arrows, dots or keys to move
+  const fts = [...document.querySelectorAll('.ft')], track = $('ftrack'), fph = $('fphone'), FD = 4500;
+  const fdots = $('fdots');
+  fdots.innerHTML = fts.map((f, i) => `<button type="button" id="fd-${i}" aria-label="${i + 1}"><i></i></button>`).join('');
+  const fbtn = [...fdots.querySelectorAll('button')];
+  let fcur = 0, ftimer = 0, fvis = false, fheld = 0;
+  function fgo(i, user) {
+    const n = fts.length; i = (i + n) % n;
+    const fwd = i > fcur || (fcur === n - 1 && i === 0);
+    fts.forEach((f, k) => { f.classList.toggle('on', k === i); f.classList.toggle('left', k !== i && (k === fcur ? fwd : !fwd)); });
+    fcur = i;
+    track.style.transform = `translateX(${-100 * i}%)`;
+    fbtn.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    if (user) fheld = Date.now();
+    fplay();
+  }
+  function fplay() {
+    clearTimeout(ftimer);
+    fdots.classList.remove('play', 'hold');
+    const run = fvis && Date.now() - fheld > 8000 && !document.hidden;
+    if (!run) { fdots.classList.add('hold'); if (fvis) ftimer = setTimeout(fplay, 1000); return; }
+    void fdots.offsetWidth; fdots.style.setProperty('--fd', FD + 'ms'); fdots.classList.add('play');
+    ftimer = setTimeout(() => fgo(fcur + 1), FD);
+  }
+  $('f-prev').addEventListener('click', () => fgo(fcur - 1, true));
+  $('f-next').addEventListener('click', () => fgo(fcur + 1, true));
+  fbtn.forEach((b, k) => b.addEventListener('click', () => fgo(k, true)));
+  $('fstage').addEventListener('keydown', e => { if (e.key === 'ArrowRight') fgo(fcur + 1, true); if (e.key === 'ArrowLeft') fgo(fcur - 1, true); });
+  // swipe and mouse drag on the phone
+  let px = null, pdx = 0;
+  fph.addEventListener('pointerdown', e => { px = e.clientX; pdx = 0; fph.classList.add('drag'); track.classList.add('drag'); fheld = Date.now(); fph.setPointerCapture(e.pointerId); });
+  fph.addEventListener('pointermove', e => { if (px === null) return; pdx = e.clientX - px; track.style.transform = `translateX(calc(${-100 * fcur}% + ${pdx}px))`; });
+  const pend = () => { if (px === null) return; px = null; fph.classList.remove('drag'); track.classList.remove('drag');
+    if (pdx < -40) fgo(fcur + 1, true); else if (pdx > 40) fgo(fcur - 1, true); else fgo(fcur, true); };
+  fph.addEventListener('pointerup', pend); fph.addEventListener('pointercancel', pend);
+  const fObs = new IntersectionObserver(([en]) => { fvis = en.isIntersecting; fplay(); }, {threshold: .35});
+  fObs.observe($('fstage'));
+  const fbox = document.querySelector('.ftexts');
+  const fsize = () => { fbox.style.height = Math.max(...fts.map(f => f.offsetHeight)) + 'px'; };
+  addEventListener('resize', fsize); fsize();
+  fgo(0);
 
   // gentle reveal on scroll
-  const rv = document.querySelectorAll('section:not(.hero) h2, .sub, .stat, .facts li, .s3, .card, .flow, details');
+  const rv = document.querySelectorAll('section:not(.hero) h2, .sub, .stat, .facts li, .card, .flow, details, .show, .fstage');
   if (reduce || !('IntersectionObserver' in window)) rv.forEach(el => el.classList.add('in'));
   else {
     const rvObs = new IntersectionObserver((ens, o) => ens.forEach(en => {
@@ -249,6 +336,197 @@
       ph.style.transform = `perspective(900px) rotateY(${x}deg) rotateX(${y}deg) rotate(-3deg)`;
     });
   }
+
+  // easter eggs: "Join the test" offers a laser pointer for the cat; clicking the cat 5 times "converts" its colour
+  const egg = $('egg'), robot = document.querySelector('.cards .card svg'), laser = $('laser');
+  if (robot) robot.classList.add('robot');
+  let laserOn = false, laserT = 0;
+  function laserMode(on) {
+    laserOn = on; laser.hidden = !on; document.body.classList.toggle('laser', on); clearTimeout(laserT);
+    const gm = 'https://mail.google.com/mail/?view=cm&to=convertapp.support%40gmail.com&su=Convert.%20test';
+    const mailNote = `${esc(T[lang].mail_copied)} <a href="${gm}" target="_blank" rel="noopener">${esc(T[lang].mail_gmail)}</a><br>`;
+    egg.innerHTML = on ? `${esc(T[lang].egg_on)}<button type="button" id="egg-stop">${esc(T[lang].egg_stop)}</button>`
+                       : `${mailNote}${esc(T[lang].egg_line)}<button type="button" id="egg-play">${esc(T[lang].egg_play)}</button>`;
+    const btn = $(on ? 'egg-stop' : 'egg-play'); btn.addEventListener('click', ev => { ev.stopPropagation(); laserMode(!on); });
+    if (on) { laser.style.transform = `translate(${mx}px,${my}px)`; C.wake = performance.now(); if (C.mode === 'sleep') setMode('sit'); say('!!', 900); laserT = setTimeout(() => laserMode(false), 30000); }
+  }
+  $('play-btn').addEventListener('click', () => {
+    if (robot) { robot.classList.remove('hop'); void robot.getBoundingClientRect(); robot.classList.add('hop'); }
+    try { navigator.clipboard && navigator.clipboard.writeText('convertapp.support@gmail.com').catch(() => {}); } catch (e) {}
+    if (!laserOn) laserMode(false);
+  });
+  addEventListener('keydown', e => { if (laserOn && e.key === 'Escape') laserMode(false); });
+
+  // a small cat with simple physics: it stands on the tops of cards and buttons, walks, jumps up to ledges,
+  // falls off edges, follows the pointer only loosely, naps, and can be picked up and dropped
+  const pet = $('pet'), bub = $('pet-bub');
+  const PW = 52, PH = 44, G = 1700, WALK = 75;
+  const LEDGES = '.card, .cat, .stat, .facts li, .demo, .feat, .phone, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
+  const C = {x: 60, y: innerHeight, vx: 0, vy: 0, ground: null, dir: 1, mode: 'sit', last: performance.now(), wake: performance.now(), tx: null, drag: null, plats: [], pt: 0, sayT: 0, jumpT: 0};
+  let mx = -1, my = -1, mt = 0;
+  function say(t, ms) { bub.textContent = t; bub.classList.add('on'); clearTimeout(C.sayT); C.sayT = setTimeout(() => bub.classList.remove('on'), ms || 1600); }
+  function setMode(m) { if (C.mode === m) return; C.mode = m; pet.classList.toggle('walk', m === 'walk'); pet.classList.toggle('sleep', m === 'sleep'); }
+  function plats() {
+    const out = [{top: innerHeight, left: -1e4, right: 1e4, el: null}];
+    document.querySelectorAll(LEDGES).forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 50 && r.top > 70 && r.top < innerHeight - 20 && r.bottom > 0 && el.offsetParent !== null) out.push({top: r.top, left: r.left, right: r.right, el});
+    });
+    return out;
+  }
+  function jumpTo(p, tx) {
+    const up = C.y - p.top, v0 = Math.sqrt(2 * G * Math.max(40, up + 34));
+    const T = (v0 + Math.sqrt(Math.max(0, v0 * v0 - 2 * G * up))) / G;
+    C.vy = -v0; C.vx = Math.max(-260, Math.min(260, (tx - C.x) / T)); C.ground = null; setMode('air');
+    pet.classList.remove('jump'); void pet.getBoundingClientRect(); pet.classList.add('jump'); setTimeout(() => pet.classList.remove('jump'), 600);
+  }
+  function hopHere() { if (C.ground !== undefined && C.mode !== 'air' && !C.drag) { C.vy = -420; C.vx = 0; C.ground = null; setMode('air'); } }
+  function petVisit(el) { const r = el.getBoundingClientRect(); C.tx = r.right + 4; C.visit = performance.now(); C.wake = performance.now(); say('♥', 2200); }
+  addEventListener('pointermove', e => {
+    if (C.drag) { C.drag.vx = (e.clientX - C.drag.lx) * 30; C.drag.vy = (e.clientY - C.drag.ly) * 30; C.drag.lx = e.clientX; C.drag.ly = e.clientY; C.x = e.clientX - PW / 2; C.y = e.clientY + PH / 2; return; }
+    if (e.pointerType !== 'mouse' && !laserOn) return;
+    mx = e.clientX; my = e.clientY; mt = performance.now();
+    if (laserOn) laser.style.transform = `translate(${mx}px,${my}px)`;
+    if (C.mode === 'sleep' && Math.hypot(mx - C.x - PW / 2, my - C.y) < 160) { setMode('sit'); C.wake = mt; say('!', 900); }
+  }, {passive: true});
+  addEventListener('pointerdown', e => {
+    if (laserOn) { mx = e.clientX; my = e.clientY; mt = performance.now(); laser.style.transform = `translate(${mx}px,${my}px)`; return; }
+    if (e.pointerType === 'mouse' || e.target.closest('a,button,#pet')) return;
+  }, {passive: true});
+  pet.addEventListener('pointerdown', e => { e.preventDefault(); C.drag = {lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, t: performance.now()}; C.ground = null; setMode('air'); say(lang === 'tr' ? 'miyav!' : 'meow!', 1000); pet.setPointerCapture(e.pointerId); });
+  const drop = () => { if (!C.drag) return; const d = C.drag; C.drag = null; C.wake = performance.now();
+    if (performance.now() - d.t < 220 && Math.hypot(d.vx, d.vy) < 200) { C.vx = 0; C.vy = -380; say(lang === 'tr' ? 'miyav ♥' : 'meow ♥'); }
+    else { C.vx = Math.max(-500, Math.min(500, d.vx)); C.vy = Math.max(-700, Math.min(500, d.vy)); } };
+  const COATS = [['#dfe3ea', '#c9ced8', 'gri'], ['#f2b46b', '#e09a4a', 'turuncu'], ['#3a3f4b', '#2a2e37', 'siyah'], ['#f6f1e8', '#e2d9c8', 'krem']];
+  let coat = 0, taps = [];
+  function recoat() {
+    coat = (coat + 1) % COATS.length; const [a, b] = COATS[coat];
+    pet.style.setProperty('--fur', a); pet.style.setProperty('--fur2', b);
+    const names = lang === 'tr' ? COATS.map(c => c[2]) : ['gray', 'orange', 'black', 'cream'];
+    say(`${lang === 'tr' ? 'kedi' : 'cat'}.${names[(coat + 3) % 4]} → .${names[coat]} ✓`, 2200);
+  }
+  pet.addEventListener('click', () => { const t = performance.now(); taps = taps.filter(x => t - x < 1600); taps.push(t); if (taps.length >= 5) { taps = []; recoat(); } });
+  // stroke the cat (move the pointer back and forth over it) and it purrs
+  let stroke = 0, lastSX = null, loveT = 0, heartT = 0;
+  pet.addEventListener('pointermove', e => {
+    if (C.drag || e.pointerType !== 'mouse') return;
+    if (lastSX !== null) stroke += Math.abs(e.clientX - lastSX);
+    lastSX = e.clientX;
+    if (stroke > 110) {
+      stroke = 0; stopAct(); if (C.mode === 'sleep') setMode('sit'); C.wake = performance.now(); C.tx = null;
+      if (!pet.classList.contains('love')) say(lang === 'tr' ? 'mırr ♥' : 'purr ♥', 1400);
+      pet.classList.add('love'); clearTimeout(loveT); loveT = setTimeout(() => pet.classList.remove('love'), 1800);
+      if (performance.now() - heartT > 260) { heartT = performance.now(); const hh = document.createElement('span'); hh.className = 'heart'; hh.textContent = '♥'; hh.style.setProperty('--hx', (Math.random() * 30 - 15) + 'px'); pet.appendChild(hh); setTimeout(() => hh.remove(), 1400); }
+      C.nextAct = performance.now() + 4000;
+    }
+  });
+  pet.addEventListener('pointerleave', () => { lastSX = null; stroke = 0; });
+  pet.addEventListener('pointerup', drop); pet.addEventListener('pointercancel', drop);
+  // things the cat does by itself: wander along its ledge, hop to another ledge, lick a paw, wash, stretch, look around
+  C.nextAct = performance.now() + 4000; C.act = null;
+  function stopAct() { if (!C.act) return; pet.classList.remove(C.act); C.act = null; }
+  function anim(cls, ms, now) { stopAct(); C.act = cls; pet.classList.add(cls); setTimeout(() => { if (C.act === cls) stopAct(); }, ms); C.nextAct = now + ms + 3500 + Math.random() * 4000; }
+  function doSomething(now, cx) {
+    const r = Math.random();
+    const g = C.ground && C.ground.el ? C.ground.el.getBoundingClientRect() : {left: 10, right: innerWidth - 10};
+    if (r < .3) {                                   // wander somewhere on this ledge
+      const lo = Math.max(4, g.left + 2), hi = Math.min(innerWidth - PW - 4, g.right - PW - 2);
+      if (hi - lo > 40) { C.tx = lo + Math.random() * (hi - lo); C.wander = true; }
+      C.nextAct = now + 4000 + Math.random() * 4000;
+    } else if (r < .35) {                           // now and then, hop to another ledge close by
+      const opts = C.plats.filter(p => p.el && p.el !== (C.ground && C.ground.el) && Math.abs(p.top - C.y) > 24 && p.top > C.y - 120 && p.top < C.y + 160 &&
+        p.right - p.left > PW + 10 && Math.min(Math.abs(p.left - cx), Math.abs(p.right - cx), (cx > p.left && cx < p.right) ? 0 : 1e9) < 320);
+      if (opts.length) { const p = opts[Math.floor(Math.random() * opts.length)]; const tx = Math.max(p.left + 4, Math.min(p.right - PW - 4, cx + (Math.random() - .5) * 120 - PW / 2)); C.jumpT = now; jumpTo(p, tx); C.nextAct = now + 5000 + Math.random() * 3000; }
+      else C.nextAct = now + 1500;
+    } else if (r < .68) anim('lick', 3000, now);
+    else if (r < .74) anim('wash', 2100, now);
+    else if (r < .84) anim('stretch', 1700, now);
+    else if (r < .94) anim('lookaround', 1900, now);
+    else C.nextAct = now + 6000;            // just sit
+  }
+  function petTick(now) {
+    const dt = Math.min(0.05, (now - C.last) / 1000); C.last = now;
+    if (now - C.pt > 250) { C.plats = plats(); C.pt = now; }
+    if (!C.drag) {
+      if (C.ground) {
+        // stay glued to the ledge as the page scrolls
+        let top = innerHeight, left = -1e4, right = 1e4;
+        if (C.ground.el) { const r = C.ground.el.getBoundingClientRect(); top = r.top; left = r.left; right = r.right; }
+        const cx = C.x + PW / 2;
+        if (C.ground.el && (top < 66 || top > innerHeight || cx < left - 6 || cx > right + 6)) { C.ground = null; C.vy = 0; setMode('air'); }
+        else {
+          C.y = top;
+          // decide where to go: the pointer, loosely, when it is close and moving; otherwise rest
+          const idle = now - Math.max(mt, C.wake);
+          let goal = C.tx;
+          if (laserOn && mt) goal = mx - PW / 2;
+          if (goal !== null) {
+            const dx = goal - C.x;
+            if (Math.abs(dx) > 14) { C.dir = dx > 0 ? 1 : -1; C.x += C.dir * (laserOn ? WALK * 3.2 : (C.tx !== null && C.wander ? WALK * .8 : WALK)) * dt; setMode('walk'); stopAct(); pet.classList.toggle('run', laserOn); pet.classList.remove('crouch'); }
+            else { C.tx = null; C.wander = false; setMode('sit'); pet.classList.remove('run');
+              if (laserOn && Math.abs(my - C.y) < 60 && now - C.jumpT > 900) { pet.classList.add('crouch'); if (Math.random() < .03) { pet.classList.remove('crouch'); C.jumpT = now; C.vy = -520; C.vx = (Math.random() - .5) * 160; C.ground = null; setMode('air'); say(lang === 'tr' ? 'hap!' : 'got it!', 700); } } }
+            // jump up when the pointer is clearly above and a ledge is in reach
+            if (laserOn && mt && my < C.y - 60 && now - C.jumpT > 600) {
+              const dist = p => mx < p.left ? p.left - mx : mx > p.right ? mx - p.right : 0;
+              const up = C.plats.filter(p => p.el && p.top < C.y - 30 && p.top > C.y - (laserOn ? 430 : 190) && (laserOn || (mx > p.left && mx < p.right)) && Math.abs((p.left + p.right) / 2 - cx) < 420)
+                .sort((a, b) => laserOn ? dist(a) - dist(b) || a.top - b.top : b.top - a.top)[0];
+              if (up) { C.jumpT = now; jumpTo(up, Math.max(up.left + 4, Math.min(up.right - PW - 4, mx - PW / 2))); }
+            }
+          } else if (C.mode === 'walk') setMode('sit');
+          if (C.mode === 'sit' && !C.act && idle > 28000 && now > C.nextAct - 500) { setMode('sleep'); say('z z z', 2600); }
+          if (C.mode === 'sit' && !C.act && !laserOn && now > C.nextAct) doSomething(now, cx);
+        }
+      } else {
+        const py = C.y;
+        C.vy += G * dt; C.x += C.vx * dt; C.y += C.vy * dt; C.vx *= .995;
+        if (C.x < 0) { C.x = 0; C.vx = Math.abs(C.vx) * .4; } if (C.x > innerWidth - PW) { C.x = innerWidth - PW; C.vx = -Math.abs(C.vx) * .4; }
+        if (C.vy > 0) {
+          const cx = C.x + PW / 2;
+          const land = C.plats.filter(p => py <= p.top + 2 && C.y >= p.top && cx > p.left && cx < p.right).sort((a, b) => a.top - b.top)[0];
+          if (land) { C.y = land.top; C.vy = 0; C.vx = 0; C.ground = land; setMode('sit'); C.wake = now; }
+        }
+        if (C.y < 70 && C.vy < 0) C.vy = Math.abs(C.vy) * .2;
+      }
+    }
+    if (Math.abs(C.vx) > 20 && !C.ground) C.dir = C.vx > 0 ? 1 : -1;
+    pet.classList.toggle('flip', C.dir < 0);
+    pet.style.transform = `translate3d(${C.x.toFixed(1)}px,${(C.y - PH + 2).toFixed(1)}px,0)`;
+    requestAnimationFrame(petTick);
+  }
+  C.ground = {top: innerHeight, left: -1e4, right: 1e4, el: null};
+  requestAnimationFrame(petTick);
+
+  // confetti when someone heads for the download
+  function confetti(x, y) {
+    const c = document.createElement('canvas'); c.id = 'confetti';
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+    document.body.appendChild(c);
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const cols = ['#2563eb', '#7aa8ff', '#34c759', '#f2f4f8', '#ffb020', '#ff6b62'];
+    const ps = Array.from({length: 120}, () => {
+      const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 4.5;
+      return {x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4.5, r: Math.random() * 6.3, vr: (Math.random() - .5) * .4,
+        w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: cols[Math.floor(Math.random() * cols.length)]};
+    });
+    const t0 = performance.now();
+    const frame = now => {
+      const t = now - t0;
+      g.clearRect(0, 0, innerWidth, innerHeight);
+      g.globalAlpha = Math.max(0, 1 - Math.max(0, t - 2600) / 900);
+      ps.forEach(p => {
+        p.vy = Math.min(p.vy + .09, 2.4); p.vx *= .99; p.x += Math.sin((t + p.r * 300) / 260) * .6; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c;
+        g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1); g.restore();
+      });
+      if (t < 3500) requestAnimationFrame(frame); else c.remove();
+    };
+    requestAnimationFrame(frame);
+  }
+  document.querySelectorAll('a[href="#download"]').forEach(a => a.addEventListener('click', e => {
+    const r = a.getBoundingClientRect();
+    confetti(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+  }));
 
   setLang(lang);
 }
