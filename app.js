@@ -356,6 +356,13 @@
     if (!laserOn) laserMode(false);
   });
   addEventListener('keydown', e => { if (laserOn && e.key === 'Escape') laserMode(false); });
+  // footer contact: mailto does nothing without a mail app, so also copy the address and offer Gmail
+  $('contact-link').addEventListener('click', () => {
+    try { navigator.clipboard && navigator.clipboard.writeText('convertapp.support@gmail.com').catch(() => {}); } catch (e) {}
+    const n = $('contact-note');
+    n.innerHTML = `convertapp.support@gmail.com · ${esc(T[lang].mail_copied)} <a href="https://mail.google.com/mail/?view=cm&to=convertapp.support%40gmail.com" target="_blank" rel="noopener">${esc(T[lang].mail_gmail)}</a>`;
+    n.hidden = false;
+  });
 
   // a small cat with simple physics: it stands on the tops of cards and buttons, walks, jumps up to ledges,
   // falls off edges, follows the pointer only loosely, naps, and can be picked up and dropped
