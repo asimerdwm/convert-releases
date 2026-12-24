@@ -8,7 +8,7 @@
       hero_lead: 'PDF, Word, fotoğraf, ses ve daha fazlası. Dosyaların telefonundan hiç çıkmaz, internet de gerekmez. Ücretsiz, reklamsız, hesapsız.',
       hero_cta: 'Uygulamayı al', hero_cta2: 'Neden güvenli?',
       pill_ads: 'Reklam yok', pill_acc: 'Hesap yok', pill_off: 'İnternetsiz çalışır',
-      demo_where: 'Cihazda · uçak modunda',
+      demo_where: 'Cihazda · internet gerekmez', demo_ok: 'Hazır ✓',
       pr_title: 'Dosyaların seninle kalır. Bu kadar.',
       pr_sub: 'Çoğu "ücretsiz" dönüştürücü dosyanı bir sunucuya yükler, e-posta ister ya da reklam gösterir. Convert. her işi telefonunun içinde yapar.',
       st_server: 'sunucuya yüklenen dosya', st_ads: 'reklam', st_acc: 'hesap, e-posta, giriş', st_fmt: 'dosya biçimi',
@@ -28,7 +28,7 @@
       tour_note: 'Ekran görüntülerindeki belgeler örnektir.',
       fm_title: 'Hangi dosya olursa olsun.',
       fm_note: 'Video başka video biçimine, RAR, PDF şifresi ve eski Office biçimleri (DOC, XLS, PPT) telefonda yapılamaz; bunlar ileride masaüstü uygulamasıyla gelecek.',
-      tab_all: 'Tümü', tab_doc: 'Belge', tab_img: 'Görsel', tab_av: 'Ses', tab_data: 'Veri', tab_other: 'Diğer',
+      g_doc: 'Belgeler', g_img: 'Görseller', g_av: 'Ses', g_other: 'Veri ve diğer', more_n: n => `ve ${n} biçim daha`, fm_more: 'Tüm biçimleri göster', fm_less: 'Daha az göster',
       how_title: 'Üç dokunuş.',
       h1_t: 'Dosyayı seç', h1_p: 'Ya da başka bir uygulamadan Paylaş → Convert.',
       h2_t: 'Biçimi seç', h2_p: 'Convert. uygun olanları önüne getirir.',
@@ -59,7 +59,7 @@
       hero_lead: 'PDF, Word, photos, audio and more. Your files never leave your phone, and no internet is needed. Free, no ads, no account.',
       hero_cta: 'Get the app', hero_cta2: 'Why is it safe?',
       pill_ads: 'No ads', pill_acc: 'No account', pill_off: 'Works offline',
-      demo_where: 'On device · in airplane mode',
+      demo_where: 'On device · no internet needed', demo_ok: 'Done ✓',
       pr_title: 'Your files stay with you. That’s it.',
       pr_sub: 'Most "free" converters upload your file to a server, ask for your e-mail or show ads. Convert. does every job inside your phone.',
       st_server: 'files uploaded to a server', st_ads: 'ads', st_acc: 'accounts, e-mails, sign-ins', st_fmt: 'file formats',
@@ -79,7 +79,7 @@
       tour_note: 'Documents in the screenshots are samples.',
       fm_title: 'Whatever the file.',
       fm_note: "Video to another video format, RAR, PDF passwords and old Office formats (DOC, XLS, PPT) can't run on a phone; they'll come later with the desktop app.",
-      tab_all: 'All', tab_doc: 'Documents', tab_img: 'Images', tab_av: 'Audio', tab_data: 'Data', tab_other: 'Other',
+      g_doc: 'Documents', g_img: 'Images', g_av: 'Audio', g_other: 'Data and more', more_n: n => `and ${n} more`, fm_more: 'Show all formats', fm_less: 'Show fewer',
       how_title: 'Three taps.',
       h1_t: 'Pick a file', h1_p: 'Or Share → Convert. from another app.',
       h2_t: 'Pick a format', h2_p: 'Convert. shows you the ones that fit.',
@@ -110,13 +110,17 @@
     ['doc','PDF',''],['doc','DOCX','Word'],['doc','PPTX','PowerPoint'],['doc','EPUB',''],['doc','MD','Markdown'],['doc','HTML',''],
     ['img','JPG',''],['img','PNG',''],['img','WebP',''],['img','HEIC','iPhone'],['img','TIFF',''],['img','GIF',''],['img','BMP',''],['img','SVG',''],
     ['av','MP3',''],['av','WAV',''],['av','M4A',''],['av','AAC',''],['av','OGG',''],['av','OPUS',''],['av','FLAC',''],
-    ['data','XLSX','Excel'],['data','ODS',''],['data','CSV',''],['data','JSON',''],['data','XML',''],['data','YAML',''],
+    ['doc','XLSX','Excel'],['other','ODS',''],['other','CSV',''],['other','JSON',''],['other','XML',''],['other','YAML',''],
     ['other','GPX','map'],['other','KML','map'],['other','KMZ','map'],['other','GeoJSON','map'],['other','CBZ','comic'],['other','ZIP',''],['other','TAR',''],['other','GZ',''],
     ['other','SRT','sub'],['other','VTT','sub'],['other','ASS','sub'],['other','TTF','font'],['other','OTF','font'],['other','WOFF','font'],
     ['other','STL','3D'],['other','OBJ','3D'],['other','PLY','3D'],['other','GLB','3D']
   ];
-  const SMALL = {tr:{map:'harita',comic:'çizgi roman',sub:'altyazı',font:'yazı tipi'},en:{map:'map',comic:'comic',sub:'subtitles',font:'font'}};
-  const TABS = ['all','doc','img','av','data','other'];
+  const G = [
+    {k:'doc', top:['PDF','Word','PowerPoint','Excel'], icon:'<path d="M12 6h16l10 10v26H12z"/><path d="M28 6v10h10M18 26h14M18 33h10"/>'},
+    {k:'img', top:['JPG','PNG','HEIC','WebP'], icon:'<rect x="6" y="9" width="36" height="30" rx="4"/><circle cx="17" cy="19" r="3.5"/><path d="M6 34l11-10 9 8 6-5 10 9"/>'},
+    {k:'av', top:['MP3','WAV','M4A','FLAC'], icon:'<path d="M18 36V12l20-5v24"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="31" r="5"/>'},
+    {k:'other', top:['CSV','JSON','ZIP','SRT'], icon:'<path d="M8 12c0-3 7-5 16-5s16 2 16 5-7 5-16 5-16-2-16-5z"/><path d="M8 12v24c0 3 7 5 16 5s16-2 16-5V12M8 24c0 3 7 5 16 5s16-2 16-5"/>'}
+  ];
   const tagColor = {PDF:'#d92d20',HEIC:'#7c3aed',JPG:'#2563eb',PPTX:'#c2410c',DOCX:'#2563eb',XLSX:'#15803d',CSV:'#15803d',MP4:'#0f766e',MP3:'#7c3aed'};
 
   const $ = id => document.getElementById(id);
@@ -124,20 +128,22 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.documentElement.classList.add('js');
 
-  let lang = 'tr', tab = 'all', di = 0;
+  let lang = 'tr', di = 0;
   try { lang = localStorage.getItem('convert-lang') || ''; } catch (e) { lang = ''; }
   if (!T[lang]) lang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
 
-  function renderTabs() {
-    $('tabs').innerHTML = TABS.map(t =>
-      `<button type="button" role="tab" id="tab-${t}" data-tab="${t}" aria-selected="${t === tab}">${esc(T[lang]['tab_' + t])}</button>`).join('');
-  }
-  function renderChips() {
-    const list = F.filter(f => tab === 'all' || f[0] === tab);
-    $('chips').innerHTML = list.map((f, i) => {
-      const s = SMALL[lang][f[2]] || f[2];
-      return `<li style="animation-delay:${reduce ? 0 : Math.min(i, 24) * 22}ms">${esc(f[1])}${s ? `<small>${esc(s)}</small>` : ''}</li>`;
+  let open = false;
+  function renderFormats() {
+    const L = T[lang];
+    $('cats').innerHTML = G.map(g => {
+      const n = F.filter(f => f[0] === g.k).length - g.top.length;
+      return `<div class="cat"><svg viewBox="0 0 48 48" aria-hidden="true">${g.icon}</svg><h3>${esc(L['g_' + g.k])}</h3><p class="top">${g.top.map(esc).join(' · ')}</p><p class="rest">${esc(L.more_n(n))}</p></div>`;
     }).join('');
+    $('all-list').innerHTML = G.map(g =>
+      `<p><b>${esc(L['g_' + g.k])}</b>${F.filter(f => f[0] === g.k).map(f => esc(f[1])).join(', ')}</p>`).join('');
+    $('all-list').hidden = !open;
+    $('all-btn').setAttribute('aria-expanded', String(open));
+    $('all-btn').textContent = open ? L.fm_less : L.fm_more;
   }
   function setLang(l) {
     lang = l;
@@ -146,14 +152,15 @@
     document.title = T[l].title;
     document.querySelectorAll('[data-i]').forEach(el => {
       const v = T[l][el.dataset.i];
-      if (v == null) return;
+      if (typeof v !== 'string') return;
       if (v.includes('<br>')) el.innerHTML = v; else el.textContent = v;
     });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
-    renderTabs(); renderChips(); showDemo(false);
+    renderFormats(); showDemo(false);
   }
 
-  // hero demo: a file card that converts on a loop
+  // hero demo: a file card that converts on a loop (content still cycles under reduced motion)
+  const demo = document.querySelector('.demo');
   function showDemo(animate) {
     const d = T[lang].demo[di % T[lang].demo.length];
     $('d-from').textContent = d[0]; $('d-name').textContent = d[1];
@@ -161,29 +168,26 @@
     $('d-from').style.background = tagColor[d[0]] || '#2563eb';
     $('d-to').style.background = tagColor[d[2]] || '#2563eb';
     const bar = $('d-bar');
-    if (!animate) { bar.style.transition = 'none'; bar.style.width = '100%'; return; }
-    bar.style.transition = 'none'; bar.style.width = '0';
+    bar.style.transition = 'none';
+    if (!animate) { bar.style.width = '100%'; demo.classList.remove('run'); demo.classList.add('done'); return; }
+    bar.style.width = '0';
+    demo.classList.remove('done'); demo.classList.add('run');
     void bar.offsetWidth;
-    bar.style.transition = 'width 1.5s cubic-bezier(.4,0,.2,1)'; bar.style.width = '100%';
-    const demo = document.querySelector('.demo');
-    demo.classList.remove('run'); void demo.offsetWidth; demo.classList.add('run');
+    bar.style.transition = 'width 1.6s cubic-bezier(.4,0,.2,1)'; bar.style.width = '100%';
+    setTimeout(() => { demo.classList.remove('run'); demo.classList.add('done'); }, 1650);
   }
-  if (!reduce) {
-    setInterval(() => {
-      if (document.hidden) return;
-      const files = document.querySelectorAll('.demo .file');
+  function cycle() {
+    if (!document.hidden) {
+      const files = demo.querySelectorAll('.file');
       files.forEach(f => f.classList.add('swap'));
       setTimeout(() => { di++; showDemo(true); files.forEach(f => f.classList.remove('swap')); }, 300);
-    }, 3400);
+    }
   }
+  setTimeout(() => { showDemo(true); setInterval(cycle, 3600); }, 900);
 
   // language buttons and format tabs
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  $('tabs').addEventListener('click', e => {
-    const b = e.target.closest('button[data-tab]');
-    if (!b) return;
-    tab = b.dataset.tab; renderTabs(); renderChips();
-  });
+  $('all-btn').addEventListener('click', () => { open = !open; renderFormats(); });
 
   // nav turns light once past the hero
   const nav = document.querySelector('.nav');
