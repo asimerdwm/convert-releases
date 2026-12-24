@@ -369,3 +369,7 @@ section[id]{scroll-margin-top:84px}
 #pet.sm{width:40px;height:34px;will-change:transform}
 #pet.sm .bub{font-size:12px;padding:4px 8px}
 @media(pointer:coarse){#pet .tail{animation-duration:3.2s}#pet .bub{transition:opacity .25s}}
+body.laser{touch-action:none}
+/* phones: no endless SVG loops while the cat just sits (Safari repaints them every frame) */
+#pet.sm .eye{animation:none}
+#pet.sm:not(.walk):not(.love):not(.yarnplay):not(.crouch) .tail{animation:none}
