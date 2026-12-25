@@ -343,8 +343,8 @@
   let laserOn = false, laserT = 0;
   function laserMode(on) {
     laserOn = on; laser.hidden = !on; document.body.classList.toggle('laser', on); clearTimeout(laserT);
-    if (on) { addEventListener('touchstart', tmove, {passive: false}); addEventListener('touchmove', tmove, {passive: false}); wakeCat(); }
-    else { removeEventListener('touchstart', tmove, {passive: false}); removeEventListener('touchmove', tmove, {passive: false}); }
+    if (on) { addEventListener('touchstart', tmove, {passive: true}); addEventListener('touchmove', tmove, {passive: true}); wakeCat(); }
+    else { removeEventListener('touchstart', tmove, {passive: true}); removeEventListener('touchmove', tmove, {passive: true}); }
     const gm = 'https://mail.google.com/mail/?view=cm&to=convertapp.support%40gmail.com&su=Convert.%20test';
     const mailNote = `${esc(T[lang].mail_copied)} <a href="${gm}" target="_blank" rel="noopener">${esc(T[lang].mail_gmail)}</a><br>`;
     egg.innerHTML = on ? `${esc(T[lang].egg_on)}<button type="button" id="egg-stop">${esc(T[lang].egg_stop)}</button>`
@@ -359,7 +359,7 @@
   });
   addEventListener('keydown', e => { if (laserOn && e.key === 'Escape') laserMode(false); });
   // touch screens: while the laser is on, a held finger moves the dot instead of scrolling the page
-  const tmove = e => { if (!laserOn || !e.touches.length || e.target.closest('#pet, button, a')) return; e.preventDefault(); const t = e.touches[0]; mx = t.clientX; my = t.clientY; mt = performance.now(); if (C.simple) { laser.style.transform = `translate(${mx}px,${my}px)`; }; if (C.simple) mobChase(); else wakeCat(); };
+  const tmove = e => { if (!laserOn || !e.touches.length || e.target.closest('#pet')) return; const t = e.touches[0]; mx = t.clientX; my = t.clientY; mt = performance.now(); if (C.simple) { laser.style.transform = `translate(${mx}px,${my}px)`; }; if (C.simple) mobChase(); else wakeCat(); };
   // footer contact: mailto does nothing without a mail app, so also copy the address and offer Gmail
   $('contact-link').addEventListener('click', () => {
     try { navigator.clipboard && navigator.clipboard.writeText('convertapp.support@gmail.com').catch(() => {}); } catch (e) {}
@@ -502,9 +502,14 @@
             // jump up when the pointer is clearly above and a ledge is in reach
             if (laserOn && mt && my < C.y - 60 && now - C.jumpT > 600) {
               const dist = p => mx < p.left ? p.left - mx : mx > p.right ? mx - p.right : 0;
-              const up = C.plats.filter(p => p.el && p.top < C.y - 30 && p.top > C.y - (laserOn ? 620 : 190) && (laserOn || (mx > p.left && mx < p.right)) && Math.abs((p.left + p.right) / 2 - cx) < 420)
+              const up = C.plats.filter(p => p.el && p.top < C.y - 30 && p.top > C.y - (laserOn ? 620 : 190) && p.top > my - 60 && (laserOn || (mx > p.left && mx < p.right)) && Math.abs((p.left + p.right) / 2 - cx) < 420)
                 .sort((a, b) => laserOn ? dist(a) - dist(b) || a.top - b.top : b.top - a.top)[0];
               if (up) { C.jumpT = now; jumpTo(up, Math.max(up.left + 4, Math.min(up.right - PW - 4, mx - PW / 2))); } else if (now - C.jumpT > 1600 && Math.abs(mx - cx) < 120) { C.jumpT = now; C.vy = -Math.sqrt(2 * G * Math.min(520, C.y - my)); C.vx = (mx - cx) * 1.2; C.ground = null; setMode('air'); say(lang === 'tr' ? 'hap!' : 'got it!', 700); }
+            }
+            // laser below: hop down to the ledge under the dot (or the floor), skipping the ledge it stands on
+            if (laserOn && mt && my > C.y + 50 && C.ground.el && now - C.jumpT > 700) {
+              const dn = C.plats.filter(p => p.el !== C.ground.el && p.top > C.y + 24 && p.top <= my + 80 && mx > p.left - 30 && mx < p.right + 30).sort((a, b) => b.top - a.top)[0] || C.plats[0];
+              C.jumpT = now; C.ignoreEl = C.ground.el; jumpTo(dn, Math.max(dn.el ? dn.left + 4 : 4, Math.min(dn.el ? dn.right - PW - 4 : innerWidth - PW - 4, mx - PW / 2)));
             }
           } else if (C.mode === 'walk') setMode('sit');
           if (C.mode === 'sit' && !C.act && idle > 60000 && now > C.nextAct - 500) { setMode('sleep'); say('z z z', 2600); }
@@ -516,12 +521,12 @@
         if (C.x < 0) { C.x = 0; C.vx = Math.abs(C.vx) * .4; } if (C.x > innerWidth - PW) { C.x = innerWidth - PW; C.vx = -Math.abs(C.vx) * .4; }
         if (C.vy > 0) {
           const cx = C.x + PW / 2;
-          const land = C.plats.filter(p => py <= p.top + 2 && C.y >= p.top && cx > p.left && cx < p.right).sort((a, b) => a.top - b.top)[0];
-          if (land) { C.y = land.top; C.vy = 0; C.vx = 0; C.ground = land; setMode('sit'); C.wake = now; }
+          const land = C.plats.filter(p => (!C.ignoreEl || p.el !== C.ignoreEl) && py <= p.top + 2 && C.y >= p.top && cx > p.left && cx < p.right).sort((a, b) => a.top - b.top)[0];
+          if (land) { C.y = land.top; C.vy = 0; C.vx = 0; C.ground = land; C.ignoreEl = null; setMode('sit'); C.wake = now; }
         }
         if (C.y < 70 && C.vy < 0) C.vy = Math.abs(C.vy) * .2;
         // never fall out of the window: the bottom edge is always a floor
-        if (C.y >= VH() && C.vy >= 0) { C.y = VH(); C.vy = 0; C.vx = 0; C.ground = {top: VH(), left: -1e4, right: 1e4, el: null}; setMode('sit'); C.wake = now; }
+        if (C.y >= VH() && C.vy >= 0) { C.y = VH(); C.vy = 0; C.vx = 0; C.ground = {top: VH(), left: -1e4, right: 1e4, el: null}; C.ignoreEl = null; setMode('sit'); C.wake = now; }
       }
     }
     if (Math.abs(C.vx) > 20 && !C.ground) C.dir = C.vx > 0 ? 1 : -1;
