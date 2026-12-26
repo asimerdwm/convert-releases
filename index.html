@@ -9,7 +9,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1d4ed8">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 
@@ -296,7 +296,7 @@
     <h2 data-i="fm_title">Hangi dosya olursa olsun.</h2>
     <div class="cats" id="cats" aria-live="polite"></div>
     <button type="button" class="more" id="all-btn" aria-expanded="false" aria-controls="cats">50 biçimin hepsini göster</button>
-    <p class="note" data-i="fm_note">Video başka video biçimine, RAR, PDF şifresi ve eski Office biçimleri (DOC, XLS, PPT) telefonda yapılamaz; bunlar ileride masaüstü uygulamasıyla gelecek.</p>
+    <p class="note" data-i="fm_note">Video başka video biçimine, RAR, PDF şifresi ve eski Office biçimleri (DOC, XLS, PPT) telefonda yapılamaz; bunlar Windows uygulamasında var (eski Office biçimleri için ücretsiz LibreOffice gerekir).</p>
   </div>
 </section>
 
@@ -322,10 +322,12 @@
       </div>
       <div class="card">
         <svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="24" rx="3"/><path d="M18 40h12M24 33v7"/></svg>
-        <h3 data-i="dl_desk_t">Masaüstü</h3>
-        <p class="state" data-i="dl_soon2">Yakında</p>
-        <p data-i="dl_desk_p">Telefonun yapamadığı ağır işler için Windows uygulaması. Çıkınca GitHub'dan indirilecek.</p>
-        <a class="btn ghost" href="https://github.com/asimerdwm/convert-releases/releases" data-i="dl_desk_b">Sürümler sayfası</a>
+        <h3 data-i="dl_desk_t">Windows</h3>
+        <p class="state test" data-i="dl_desk_s">Sürüm 1.0.4</p>
+        <p data-i="dl_desk_p">Telefonun yapamadığı ağır işler için bilgisayar uygulaması: video, RAR, PDF şifresi ve daha fazlası.</p>
+        <a class="btn" id="win-btn" href="https://github.com/asimerdwm/convert-releases/releases/latest/download/Convert-1.0.4-setup.exe" download data-i="dl_desk_b">Windows için indir</a>
+        <p class="mail"><span data-i="dl_desk_size">Kurulum dosyası, 195 MB.</span> <a href="https://github.com/asimerdwm/convert-releases/releases" data-i="dl_desk_all">Tüm sürümler</a></p>
+        <p class="note small" data-i="dl_desk_warn">Uygulama henüz imzalı olmadığı için Windows bir uyarı gösterebilir. "Ek bilgi"ye, sonra "Yine de çalıştır"a bas.</p>
       </div>
     </div>
   </div>
@@ -371,6 +373,6 @@
     <g class="yarn"><path class="thread" d="M41 37q4 2 7-1"/><circle cx="51" cy="34.5" r="4.2"/><path class="yl" d="M47.6 33q3.4-2 6.8 0M47.4 35.6q3.6 1.8 7.2-.4M49.4 30.8q-1 3.6 .6 7.8"/></g>
   </svg>
 </div>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>

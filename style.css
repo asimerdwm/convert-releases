@@ -387,3 +387,5 @@ section[id]{scroll-margin-top:84px}
 @keyframes breathe{50%{transform:scale(1,1.04)}}
 @keyframes breathef{0%,100%{transform:scaleX(-1)}50%{transform:scale(-1,1.04)}}
 #laser{will-change:transform}
+.card .note.small{font-size:13px;color:var(--mute);margin:8px 0 0}
+.mail a{color:var(--link)}
