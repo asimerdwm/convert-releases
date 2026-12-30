@@ -163,11 +163,11 @@
     if (!open) {
       $('cats').innerHTML = MAIN.map(([k, top]) => {
         const n = (k === 'more' ? F.filter(f => !['doc','img','av'].includes(f[0])).length : F.filter(f => f[0] === k).length) - top.length;
-        return `<div class="cat">${ic(k)}<h3>${esc(L['g_' + k])}</h3><p class="top">${top.map(esc).join(' · ')}</p><p class="rest">${esc(L.more_n(n))}</p></div>`;
+        return `<div class="cat fold k-${k}">${ic(k)}<h3>${esc(L['g_' + k])}</h3><p class="top">${top.map(esc).join(' · ')}</p><p class="rest">${esc(L.more_n(n))}</p></div>`;
       }).join('');
     } else {
       $('cats').innerHTML = ALL.map(k =>
-        `<div class="cat">${ic(k)}<h3>${esc(L['g_' + k])}</h3><ul class="chips">${F.filter(f => f[0] === k).map(f => `<li>${esc(f[1])}</li>`).join('')}</ul></div>`).join('');
+        `<div class="cat fold k-${k}">${ic(k)}<h3>${esc(L['g_' + k])}</h3><ul class="chips">${F.filter(f => f[0] === k).map(f => `<li>${esc(f[1])}</li>`).join('')}</ul></div>`).join('');
     }
     $('all-btn').setAttribute('aria-expanded', String(open));
     $('all-btn').textContent = open ? L.fm_less : L.fm_more.replace('{n}', F.length);
@@ -345,7 +345,7 @@
   let laserOn = false, laserT = 0;
   function laserMode(on) {
     laserOn = on; laser.hidden = !on; document.body.classList.toggle('laser', on); clearTimeout(laserT);
-    if (on) { addEventListener('touchstart', tmove, {passive: true}); addEventListener('touchmove', tmove, {passive: true}); wakeCat(); }
+    if (on) { addEventListener('touchstart', tmove, {passive: true}); addEventListener('touchmove', tmove, {passive: true}); wakeCat(); secondCat(); }
     else { removeEventListener('touchstart', tmove, {passive: true}); removeEventListener('touchmove', tmove, {passive: true}); }
     const gm = 'https://mail.google.com/mail/?view=cm&to=convertapp.support%40gmail.com&su=Convert.%20test';
     const mailNote = `${esc(T[lang].mail_copied)} <a href="${gm}" target="_blank" rel="noopener">${esc(T[lang].mail_gmail)}</a><br>`;
@@ -426,22 +426,23 @@
   const drop = () => { if (!C.drag) return; const d = C.drag; C.drag = null; C.wake = performance.now(); if (d.shake >= 6) { stopAct(); pet.classList.add('dizzy'); say(lang === 'tr' ? 'başım döndü @_@' : 'so dizzy @_@', 2400); clearTimeout(C.dzT); C.dzT = setTimeout(() => pet.classList.remove('dizzy'), 3200); C.nextAct = performance.now() + 5000; }
     if (performance.now() - d.t < 220 && Math.hypot(d.vx, d.vy) < 200) { if (MOBILE) { C.vx = 0; C.vy = -260; purr(); } else { C.vx = 0; C.vy = 0; purr(); } }
     else { C.vx = Math.max(-500, Math.min(500, d.vx)); C.vy = Math.max(-700, Math.min(500, d.vy)); } };
-  const COATS = [['#dfe3ea', '#c9ced8', 'gri'], ['#f2b46b', '#e09a4a', 'turuncu'], ['#3a3f4b', '#2a2e37', 'siyah'], ['#f6f1e8', '#e2d9c8', 'krem']];
+  const COATS = [['#dc9a58', '#c2803f', 'turuncu'], ['#3a3f4b', '#2a2e37', 'siyah'], ['#f0d9b0', '#dcbd88', 'krem'], ['url(#pride)', 'url(#pride)', 'gökkuşağı']];
   let coat = 0, taps = [];
   function recoat() {
     coat = (coat + 1) % COATS.length; const [a, b] = COATS[coat];
-    pet.style.setProperty('--fur', a); pet.style.setProperty('--fur2', b);
-    const names = lang === 'tr' ? COATS.map(c => c[2]) : ['gray', 'orange', 'black', 'cream'];
+    pet.style.setProperty('--fur', a); pet.style.setProperty('--fur2', b); pet.classList.toggle('pride', a[0] === 'u');
+    const names = lang === 'tr' ? COATS.map(c => c[2]) : ['orange', 'black', 'cream', 'rainbow'];
     say(`${lang === 'tr' ? 'kedi' : 'cat'}.${names[(coat + 3) % 4]} → .${names[coat]} ✓`, 2200);
   }
   pet.addEventListener('click', () => { if (C.simple) purr(); const t = performance.now(); taps = taps.filter(x => t - x < 1600); taps.push(t); if (taps.length >= 5) { taps = []; recoat(); } });
   // stroke the cat (move the pointer back and forth over it) and it purrs
   let stroke = 0, lastSX = null, loveT = 0, heartT = 0;
+  function heart(el) { const hh = document.createElement('span'); hh.className = 'heart'; hh.textContent = '♥'; hh.style.setProperty('--hx', (Math.random() * 30 - 15) + 'px'); el.appendChild(hh); setTimeout(() => hh.remove(), 1400); }
   function purr() {
     stopAct(); C.wake = performance.now();
     if (!pet.classList.contains('love')) say(lang === 'tr' ? 'mırr ♥' : 'purr ♥', 1400);
     pet.classList.add('love'); clearTimeout(loveT); loveT = setTimeout(() => pet.classList.remove('love'), 1800);
-    if (performance.now() - heartT > 260) { heartT = performance.now(); const hh = document.createElement('span'); hh.className = 'heart'; hh.textContent = '♥'; hh.style.setProperty('--hx', (Math.random() * 30 - 15) + 'px'); pet.appendChild(hh); setTimeout(() => hh.remove(), 1400); }
+    if (performance.now() - heartT > 260) { heartT = performance.now(); heart(pet); }
     C.nextAct = performance.now() + 4000;
   }
   pet.addEventListener('pointermove', e => {
@@ -567,15 +568,72 @@
     };
     mobChase = () => { const n = performance.now(); if (n - (C.chT || 0) < 350) return; C.chT = n; walkTo(mx - PW / 2, 220); };
     pet.style.transform = `translateX(${mobX}px)`;
+    mobGo = x => { if (Math.abs(x - mobX) >= 6) { walkTo(x, 90); return false; } if (pet.classList.contains('walk')) return false; if (C.flipped) { C.flipped = false; pet.classList.remove('flip'); } return true; };
     setInterval(() => {
-      if (document.hidden || laserOn || C.act || pet.classList.contains('walk') || pet.classList.contains('love')) return;
+      if (document.hidden || laserOn || C.pair || C.act || pet.classList.contains('walk') || pet.classList.contains('love')) return;
       const r = Math.random(), now = performance.now();
       if (r < .2) walkTo(30 + Math.random() * Math.min(170, innerWidth * .45));
       else if (r < .55) anim('yarnplay', 4400, now); else if (r < .72) anim('lick', 3000, now);
       else if (r < .86) anim('stretch', 1700, now); else anim('lookaround', 1900, now);
     }, 7000);
   }
-  var mobChase = () => {};
+  var mobChase = () => {}, mobGo = () => false;
+
+  // the laser brings a second, rainbow cat that waits in the bottom right corner. When the first cat is rainbow too
+  // (and the laser is off) it walks over, the two cuddle for a few seconds, a kitten appears and they nap side by side.
+  // Light on purpose: one slow timer, no frame loop, and its tail and blink are paused while it only sits.
+  let pet2 = null, pet2X = 0;
+  function secondCat() {
+    if (pet2) return;
+    pet2 = document.createElement('div'); pet2.id = 'pet2'; pet2.className = 'pet mob pride flip walk' + (MOBILE ? ' sm' : '');
+    pet2.setAttribute('aria-hidden', 'true');
+    const tag = document.createElement('span'); tag.className = 'name'; tag.textContent = 'Eg28';
+    const svg = pet.querySelector('.kitty').cloneNode(true); svg.querySelector('defs').remove(); // the gradient id stays unique
+    pet2.append(tag, svg); pet2.style.setProperty('--fur', 'url(#pride)'); pet2.style.setProperty('--fur2', 'url(#pride)');
+    pet2.style.transform = `translateX(${innerWidth + 20}px)`; document.body.appendChild(pet2); void pet2.offsetWidth;
+    pet2.addEventListener('click', () => { heart(pet2); cuddleAgain(); }); pet.addEventListener('click', cuddleAgain);
+    pet2.style.transitionDuration = reduce ? '0s' : '1.6s'; placeCat2();
+    setTimeout(() => { pet2.classList.remove('walk'); pet2.classList.add('still'); pet2.style.transitionDuration = '0s'; }, reduce ? 0 : 1600);
+    setInterval(pairTick, 700);
+  }
+  function placeCat2() {
+    const x = document.documentElement.clientWidth - PW - (MOBILE ? 14 : 28);
+    if (x !== pet2X) { pet2X = x; pet2.style.transform = `translateX(${x}px)`; placeKitten(); }
+  }
+  // like breeding two animals in Minecraft: hearts, and then a kitten pops up next to them (once per visit)
+  let kitten = null;
+  function placeKitten() { if (kitten) kitten.style.transform = `translateX(${Math.round(pet2X - PW * 1.42)}px)`; }
+  function addKitten() {
+    if (kitten) return;
+    kitten = document.createElement('div'); kitten.id = 'pet3'; kitten.className = 'pet mob still jump'; kitten.setAttribute('aria-hidden', 'true');
+    kitten.style.cssText = `width:${Math.round(PW * .56)}px;height:${Math.round(PH * .56)}px;--fur:url(#pride);--fur2:url(#pride)`;
+    kitten.append(pet2.querySelector('.kitty').cloneNode(true)); document.body.appendChild(kitten); placeKitten();
+    kitten.addEventListener('click', () => heart(kitten));
+    for (let i = 0; i < 4; i++) setTimeout(() => heart(i % 2 ? kitten : pet2), i * 160);
+  }
+  let pairN = 0;
+  const nap = on => { pet2.classList.toggle('sleep', on); if (MOBILE) pet.classList.toggle('still', on); if (on !== (C.mode === 'sleep') && (C.simple || C.mode !== 'air')) setMode(on ? 'sleep' : 'sit'); };
+  function cuddleAgain() { if (C.pair) { pairN = 0; nap(false); } }
+  function pairTick() {
+    if (document.hidden) return;
+    placeCat2();
+    const on = pet.classList.contains('pride') && !laserOn && !C.drag && !pet2.classList.contains('walk');
+    if (!on) { if (C.pair) { C.pair = false; C.tx = null; pairN = 0; nap(false); pet2.classList.remove('love'); pet2.classList.add('still'); } return; }
+    C.pair = true; C.wake = performance.now(); C.nextAct = C.wake + 5000;
+    const goal = pet2X - Math.round(PW * .86);
+    let there = false;
+    if (C.simple) there = mobGo(goal);
+    else if (C.mode !== 'air') {
+      if (C.ground && C.ground.el) { C.ignoreEl = C.ground.el; C.plats = plats(); jumpTo({top: VH()}, C.x + 40); }
+      else if (Math.abs(goal - C.x) > 14) { C.wander = false; C.tx = goal; }
+      else { C.x = goal; C.dir = 1; there = true; }
+      wakeCat();
+    }
+    const cuddling = there && pairN < 15; // about ten seconds
+    pet2.classList.toggle('love', cuddling); pet2.classList.toggle('still', !cuddling);
+    if (cuddling) { stopAct(); clearTimeout(loveT); pet.classList.add('love'); loveT = setTimeout(() => pet.classList.remove('love'), 1500); if (pairN++ % 2 === 0) heart(pairN % 4 === 1 ? pet : pet2); }
+    else if (there) { pet.classList.remove('love'); addKitten(); nap(true); }
+  }
 
   // confetti when someone heads for the download
   function confetti(x, y) {
@@ -584,7 +642,7 @@
     c.width = innerWidth * dpr; c.height = innerHeight * dpr;
     document.body.appendChild(c);
     const g = c.getContext('2d'); g.scale(dpr, dpr);
-    const cols = ['#2563eb', '#7aa8ff', '#34c759', '#f2f4f8', '#ffb020', '#ff6b62'];
+    const cols = ['#2b57c8', '#b5c9ec', '#b0d6bf', '#cbc0e8', '#e9d3a0', '#eab9ab'];
     const ps = Array.from({length: 120}, () => {
       const a = Math.random() * Math.PI * 2, v = 1.5 + Math.random() * 4.5;
       return {x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4.5, r: Math.random() * 6.3, vr: (Math.random() - .5) * .4,
