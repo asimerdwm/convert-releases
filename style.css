@@ -399,7 +399,7 @@ section[id]{scroll-margin-top:84px}
 .mail a{color:var(--link)}
 /* the rainbow coat comes with a small name tag */
 .pet .name{display:none;position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding:2px 5px;border-radius:7px;background:#fff;color:#14161f;font-size:11px;font-weight:700;line-height:1.35;white-space:nowrap;pointer-events:none}
-.pet.pride .name{display:block}
+.pet.pride .name,#pet3 .name{display:block}
 .pet.pride .bub{bottom:calc(100% + 24px)}
 /* the second cat: walks in with the laser and waits in the bottom right corner; #pet3 is their kitten */
 #pet2,#pet3{transition-duration:0s;bottom:-2px}
