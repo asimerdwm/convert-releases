@@ -571,7 +571,8 @@
     if (kitten) return;
     kitten = document.createElement('div'); kitten.id = 'pet3'; kitten.className = 'pet mob still jump'; kitten.setAttribute('aria-hidden', 'true');
     kitten.style.cssText = `width:${Math.round(PW * .56)}px;height:${Math.round(PH * .56)}px;--fur:url(#pride);--fur2:url(#pride)`;
-    kitten.append(pet2.querySelector('.kitty').cloneNode(true)); document.body.appendChild(kitten); placeKitten();
+    const ktag = document.createElement('span'); ktag.className = 'name'; ktag.textContent = 'Ali';
+    kitten.append(ktag, pet2.querySelector('.kitty').cloneNode(true)); document.body.appendChild(kitten); placeKitten();
     kitten.addEventListener('click', () => heart(kitten));
     for (let i = 0; i < 4; i++) setTimeout(() => heart(i % 2 ? kitten : pet2), i * 160);
   }
