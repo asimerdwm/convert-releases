@@ -28,16 +28,16 @@
       f4: 'Dosyalar sadece senin seçtiğin klasöre kaydedilir.',
       f5: 'İstersen parmak izi, yüz ya da PIN ile kilitle.',
       tour_title: 'Gündelik dosya işlerin, tek uygulamada.',
-      s1_t: 'Birçok dosyayı birden dönüştür', s1_p: "Sunum PDF'ye, rapor Word'e, tablo CSV'ye. Biri hata verse de diğerleri devam eder.",
-      s2_t: 'Kamerayla belge tara', s2_p: 'Kenarlar düzelir, gölgeler silinir, temiz bir PDF çıkar. Yazıyı da cihazda okur (Türkçe ve İngilizce).',
-      s3_t: 'PDF imzala, form doldur', s3_p: 'İmzanı parmağınla at, tarih ve işaret ekle, formu doldur.',
-      s4_t: 'Sayfaya yaz ve çiz', s4_p: 'Not al, altını çiz, işaretle. Geri al tek dokunuş.',
-      s5_t: 'Tüm araçlar tek yerde', s5_p: 'Birleştir, böl, küçült, döndür, filigran ekle. Ara, bul, kullan.',
-      s6_t: 'Senin tarzın', s6_p: 'Açık, koyu ya da sistemle aynı. Türkçe ve İngilizce.',
+      s1_t: 'Toplu dönüştür', s1_p: 'Biri hata verse de diğerleri devam eder.',
+      s2_t: 'Kamerayla tara', s2_p: 'Temiz bir PDF çıkar, yazıyı da cihazda okur.',
+      s3_t: 'İmzala, doldur', s3_p: 'İmzanı parmağınla at, formu doldur.',
+      s4_t: 'Üstüne yaz, çiz', s4_p: 'Not al, altını çiz. Geri al tek dokunuş.',
+      s5_t: 'Araçlar tek yerde', s5_p: 'Birleştir, böl, küçült, döndür, filigran ekle.',
+      s6_t: 'Senin tarzın', s6_p: 'Açık, koyu ya da sistemle aynı.',
       tour_note: 'Ekran görüntülerindeki belgeler örnektir.',
       fm_title: 'Hangi dosya olursa olsun.',
       fm_note: 'Video başka video biçimine, RAR, PDF şifresi ve eski Office biçimleri (DOC, XLS, PPT) telefonda yapılamaz; bunlar Windows uygulamasında var (eski Office biçimleri için ücretsiz LibreOffice gerekir).',
-      g_doc: 'Belgeler', g_img: 'Görseller', g_av: 'Ses ve video', g_more: 'Veri ve diğer', g_data: 'Tablo ve veri', g_arc: 'Arşiv ve çizgi roman', g_text: 'Altyazı ve yazı tipi', g_map: 'Harita', g_3d: '3D model', more_n: n => `ve ${n} biçim daha`, fm_more: '{n} biçimin hepsini göster', fm_less: 'Özete dön',
+      g_doc: 'Belgeler', g_img: 'Görseller', g_av: 'Ses ve video', g_data: 'Tablo ve veri', g_arc: 'Arşiv ve çizgi roman', g_text: 'Altyazı ve yazı tipi', g_map: 'Harita', g_3d: '3D model', fm_sub: 'Telefonda {n} biçim. Bir türe dokun, içindekiler açılsın.',
       h1_t: 'Dosyayı seç', h1_p: 'Ya da başka bir uygulamadan Paylaş → Convert.',
       h2_t: 'Biçimi seç', h2_p: 'Convert. uygun olanları önüne getirir.',
       h3_t: 'Kaydet', h3_p: 'Senin klasörüne. Sunucu yok, bekleme yok.',
@@ -88,16 +88,16 @@
       f4: 'Files are saved only to the folder you choose.',
       f5: 'Lock it with your fingerprint, face or PIN if you like.',
       tour_title: 'Everyday file jobs, in one app.',
-      s1_t: 'Convert many files at once', s1_p: 'Slides to PDF, a report to Word, a sheet to CSV. One failing never stops the rest.',
-      s2_t: 'Scan documents with the camera', s2_p: 'Edges straightened, shadows removed, a clean PDF out. It reads the text on the device too (Turkish and English).',
-      s3_t: 'Sign PDFs, fill in forms', s3_p: 'Sign with your finger, add a date and check marks, fill in the form.',
-      s4_t: 'Write and draw on pages', s4_p: 'Take notes, underline, mark up. Undo is one tap.',
-      s5_t: 'All your tools in one place', s5_p: 'Merge, split, shrink, rotate, add a watermark. Search, find, use.',
-      s6_t: 'Your way', s6_p: 'Light, dark or follow the system. Turkish and English.',
+      s1_t: 'Convert in bulk', s1_p: 'One failing never stops the rest.',
+      s2_t: 'Camera scan', s2_p: 'A clean PDF, with the text read on the device.',
+      s3_t: 'Sign and fill in', s3_p: 'Sign with your finger, complete the form.',
+      s4_t: 'Write and draw', s4_p: 'Take notes, underline. Undo is one tap.',
+      s5_t: 'Tools in one place', s5_p: 'Merge, split, shrink, rotate, add a watermark.',
+      s6_t: 'Your way', s6_p: 'Light, dark or follow the system.',
       tour_note: 'Documents in the screenshots are samples.',
       fm_title: 'Whatever the file.',
       fm_note: "Video to another video format, RAR, PDF passwords and old Office formats (DOC, XLS, PPT) can't run on a phone; the Windows app does them (old Office formats need the free LibreOffice).",
-      g_doc: 'Documents', g_img: 'Images', g_av: 'Audio and video', g_more: 'Data and more', g_data: 'Sheets and data', g_arc: 'Archives and comics', g_text: 'Subtitles and fonts', g_map: 'Maps', g_3d: '3D models', more_n: n => `and ${n} more`, fm_more: 'Show all {n} formats', fm_less: 'Back to summary',
+      g_doc: 'Documents', g_img: 'Images', g_av: 'Audio and video', g_data: 'Sheets and data', g_arc: 'Archives and comics', g_text: 'Subtitles and fonts', g_map: 'Maps', g_3d: '3D models', fm_sub: '{n} formats on your phone. Tap a type to see what is inside.',
       h1_t: 'Pick a file', h1_p: 'Or Share → Convert. from another app.',
       h2_t: 'Pick a format', h2_p: 'Convert. shows you the ones that fit.',
       h3_t: 'Save', h3_p: 'To your folder. No server, no waiting.',
@@ -143,7 +143,6 @@
     'map': '<path d="M6 12l11-4 14 5 11-4v27l-11 4-14-5-11 4z"/><path d="M17 8v27M31 13v27"/>',
     '3d': '<path d="M24 5l17 9v20l-17 9-17-9V14z"/><path d="M7 14l17 9 17-9M24 23v20"/>'
   };
-  const MAIN = [['doc',['PDF','Word','PowerPoint','Excel']],['img',['JPG','PNG','HEIC','WebP']],['av',['MP3','MP4','WAV','MOV']],['more',['CSV','JSON','ZIP','SRT']]];
   const ALL = ['doc','img','av','data','arc','text','map','3d'];
   const tagColor = {PDF:'#d92d20',HEIC:'#7c3aed',JPG:'#2563eb',PPTX:'#c2410c',DOCX:'#2563eb',XLSX:'#15803d',CSV:'#15803d',MP4:'#0f766e',MP3:'#7c3aed'};
 
@@ -156,21 +155,21 @@
   try { lang = localStorage.getItem('convert-lang') || ''; } catch (e) { lang = ''; }
   if (!T[lang]) lang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
 
-  let open = false;
-  const ic = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k] || ICON.data}</svg>`;
+  // formats: tap a type and its file sheets are dealt out
+  const ic = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
+  let gcur = 0;
+  function deal(i) {
+    gcur = (i + ALL.length) % ALL.length;
+    const k = ALL[gcur], list = F.filter(f => f[0] === k), n = list.length;
+    [...$('fchips').children].forEach((b, x) => b.setAttribute('aria-pressed', String(x === gcur)));
+    $('hand').className = `hand k-${k} n${n <= 4 ? 2 : n <= 6 ? 3 : 4}`;
+    $('hand').innerHTML = list.map((f, x) => `<li style="--i:${x};--r:${[-4, 3, -2, 5, -3, 2, 4][x % 7]}deg"><b${f[1].length > 5 ? ' class="long"' : ''}>${esc(f[1])}</b>${k === 'doc' && f[2] ? `<span>${esc(f[2])}</span>` : ''}</li>`).join('');
+  }
   function renderFormats() {
     const L = T[lang];
-    if (!open) {
-      $('cats').innerHTML = MAIN.map(([k, top]) => {
-        const n = (k === 'more' ? F.filter(f => !['doc','img','av'].includes(f[0])).length : F.filter(f => f[0] === k).length) - top.length;
-        return `<div class="cat fold k-${k}">${ic(k)}<h3>${esc(L['g_' + k])}</h3><p class="top">${top.map(esc).join(' · ')}</p><p class="rest">${esc(L.more_n(n))}</p></div>`;
-      }).join('');
-    } else {
-      $('cats').innerHTML = ALL.map(k =>
-        `<div class="cat fold k-${k}">${ic(k)}<h3>${esc(L['g_' + k])}</h3><ul class="chips">${F.filter(f => f[0] === k).map(f => `<li>${esc(f[1])}</li>`).join('')}</ul></div>`).join('');
-    }
-    $('all-btn').setAttribute('aria-expanded', String(open));
-    $('all-btn').textContent = open ? L.fm_less : L.fm_more.replace('{n}', F.length);
+    $('fm-sub').textContent = L.fm_sub.replace('{n}', F.length);
+    $('fchips').innerHTML = ALL.map((k, i) => `<button type="button" class="fchip k-${k}" data-g="${i}">${ic(k)}${esc(L['g_' + k])}</button>`).join('');
+    deal(gcur);
   }
   function setLang(l) {
     lang = l;
@@ -184,7 +183,7 @@
     });
     document.querySelectorAll('[data-en]').forEach(el => { el.textContent = el.dataset[l] || el.dataset.en; });
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
-    renderFormats(); showDemo(false); if (typeof fsize === 'function') fsize();
+    renderFormats(); showDemo(false);
   }
 
   // hero demo: a file card that converts on a loop (content still cycles under reduced motion)
@@ -223,7 +222,6 @@
 
   // language buttons and format tabs
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-  $('all-btn').addEventListener('click', () => { open = !open; renderFormats(); });
 
   // nav turns light once past the hero
   const nav = document.querySelector('.nav');
@@ -276,50 +274,16 @@
   setStep(1, false);
   setInterval(() => { if (visible && held && Date.now() - held > 8000) { held = 0; setStep(hstep % 5 + 1, true); } }, 1000);
 
-  // features: one phone whose screens slide sideways on their own; swipe, drag, arrows, dots or keys to move
-  const fts = [...document.querySelectorAll('.ft')], track = $('ftrack'), fph = $('fphone'), FD = 4500;
-  const fdots = $('fdots');
-  fdots.innerHTML = fts.map((f, i) => `<button type="button" id="fd-${i}" aria-label="${i + 1}"><i></i></button>`).join('');
-  const fbtn = [...fdots.querySelectorAll('button')];
-  let fcur = 0, ftimer = 0, fvis = false, fheld = 0;
-  function fgo(i, user) {
-    const n = fts.length; i = (i + n) % n;
-    const fwd = i > fcur || (fcur === n - 1 && i === 0);
-    fts.forEach((f, k) => { f.classList.toggle('on', k === i); f.classList.toggle('left', k !== i && (k === fcur ? fwd : !fwd)); });
-    fcur = i;
-    track.style.transform = `translateX(${-Math.round(track.parentElement.clientWidth * i)}px)`;
-    fbtn.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
-    if (user) fheld = Date.now();
-    fplay();
-  }
-  function fplay() {
-    clearTimeout(ftimer);
-    fdots.classList.remove('play', 'hold');
-    const run = fvis && Date.now() - fheld > 8000 && !document.hidden;
-    if (!run) { fdots.classList.add('hold'); if (fvis) ftimer = setTimeout(fplay, 1000); return; }
-    void fdots.offsetWidth; fdots.style.setProperty('--fd', FD + 'ms'); fdots.classList.add('play');
-    ftimer = setTimeout(() => fgo(fcur + 1), FD);
-  }
-  $('f-prev').addEventListener('click', () => fgo(fcur - 1, true));
-  $('f-next').addEventListener('click', () => fgo(fcur + 1, true));
-  fbtn.forEach((b, k) => b.addEventListener('click', () => fgo(k, true)));
-  $('fstage').addEventListener('keydown', e => { if (e.key === 'ArrowRight') fgo(fcur + 1, true); if (e.key === 'ArrowLeft') fgo(fcur - 1, true); });
-  // swipe and mouse drag on the phone
-  let px = null, pdx = 0;
-  fph.addEventListener('pointerdown', e => { px = e.clientX; pdx = 0; fph.classList.add('drag'); track.classList.add('drag'); fheld = Date.now(); fph.setPointerCapture(e.pointerId); });
-  fph.addEventListener('pointermove', e => { if (px === null) return; pdx = e.clientX - px; track.style.transform = `translateX(${Math.round(-track.parentElement.clientWidth * fcur + pdx)}px)`; });
-  const pend = () => { if (px === null) return; px = null; fph.classList.remove('drag'); track.classList.remove('drag');
-    if (pdx < -40) fgo(fcur + 1, true); else if (pdx > 40) fgo(fcur - 1, true); else fgo(fcur, true); };
-  fph.addEventListener('pointerup', pend); fph.addEventListener('pointercancel', pend);
-  const fObs = new IntersectionObserver(([en]) => { fvis = en.isIntersecting; fplay(); }, {threshold: .35});
-  fObs.observe($('fstage'));
-  const fbox = document.querySelector('.ftexts');
-  const fsize = () => { fbox.style.height = Math.max(...fts.map(f => f.offsetHeight)) + 'px'; };
-  addEventListener('resize', () => { fsize(); track.classList.add('drag'); track.style.transform = `translateX(${-Math.round(track.parentElement.clientWidth * fcur)}px)`; requestAnimationFrame(() => track.classList.remove('drag')); }); fsize();
-  fgo(0);
+  // formats: the types take turns while the section is on screen, until someone picks one
+  let gtimer = 0, gheld = reduce;
+  $('fchips').addEventListener('click', e => { const b = e.target.closest('.fchip'); if (b) { gheld = true; clearInterval(gtimer); deal(+b.dataset.g); } });
+  new IntersectionObserver(([en]) => {
+    clearInterval(gtimer);
+    if (en.isIntersecting && !gheld) gtimer = setInterval(() => { if (!document.hidden && !$('fchips').matches(':focus-within')) deal(gcur + 1); }, 4500);
+  }, {threshold: .4}).observe($('hand'));
 
   // gentle reveal on scroll
-  const rv = document.querySelectorAll('section:not(.hero) h2, .sub, .stat, .facts li, .card, .flow, details, .show, .fstage');
+  const rv = document.querySelectorAll('section:not(.hero) h2, .sub, .stat, .facts li, .card, .flow, details, .show, .rail');
   if (reduce || !('IntersectionObserver' in window)) rv.forEach(el => el.classList.add('in'));
   else {
     const rvObs = new IntersectionObserver((ens, o) => ens.forEach(en => {
@@ -383,7 +347,7 @@
   const VH = () => vhCache;
   if (MOBILE) pet.classList.add('sm');
   const PW = MOBILE ? 54 : 52, PH = MOBILE ? 46 : 44, G = 1700, WALK = MOBILE ? 55 : 75;
-  const LEDGES = '.card, .card .btn, .card .state, .mail, .cat, .stat, .facts li, .demo, .pills li, .cta .btn, .more, .fa, .steps5 li.on button, .lang, .faq details summary';
+  const LEDGES = '.card, .card .btn, .card .state, .mail, .fchip, .stat, .facts li, .demo, .pills li, .cta .btn, .steps5 li.on button, .lang, .faq details summary';
   const C = {x: 60, y: VH(), vx: 0, vy: 0, ground: null, dir: 1, mode: 'sit', last: performance.now(), wake: performance.now(), tx: null, drag: null, plats: [], pt: 0, sayT: 0, jumpT: 0};
   let mx = -1, my = -1, mt = 0;
   function say(t, ms) { bub.textContent = t; bub.classList.add('on'); clearTimeout(C.sayT); C.sayT = setTimeout(() => bub.classList.remove('on'), ms || 1600); }
